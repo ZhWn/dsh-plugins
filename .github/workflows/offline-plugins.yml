@@ -92,25 +92,6 @@ jobs:
           for f in $(find dist -name '*.tgz' 2>/dev/null); do sha256sum "$f" | awk -v b="$(basename "$f")" '{print $1"  "b}' > "$f.sha256"; done
           cp bundles.json dist/
 
-      - name: Publish manifest to fixed release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -e
-          CREATED=0
-          if ! gh release view "$MANIFEST_TAG" >/dev/null 2>&1; then
-            gh release create "$MANIFEST_TAG" \
-              --title "DSH plugin bundles manifest" \
-              --notes "Stable, always-current bundles.json (the full offline manifest). Tarballs live in dated releases referenced by each plugin's downloadUrl."
-            CREATED=1
-          fi
-          if [ "$CREATED" = "1" ] || ! cmp -s dist/bundles.json _prev_bundles.json; then
-            gh release upload "$MANIFEST_TAG" dist/bundles.json --clobber
-            echo "Uploaded bundles.json to $MANIFEST_TAG"
-          else
-            echo "Manifest unchanged; skipping upload."
-          fi
-
       - name: Publish changed tarballs to the dated release (create or reuse)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -130,6 +111,25 @@ jobs:
             $(find dist -name '*.tgz.sha256') \
             dist/bundles.json \
             --clobber
+
+      - name: Publish manifest to fixed release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          CREATED=0
+          if ! gh release view "$MANIFEST_TAG" >/dev/null 2>&1; then
+            gh release create "$MANIFEST_TAG" \
+              --title "DSH plugin bundles manifest" \
+              --notes "Stable, always-current bundles.json (the full offline manifest). Tarballs live in dated releases referenced by each plugin's downloadUrl."
+            CREATED=1
+          fi
+          if [ "$CREATED" = "1" ] || ! cmp -s dist/bundles.json _prev_bundles.json; then
+            gh release upload "$MANIFEST_TAG" dist/bundles.json --clobber
+            echo "Uploaded bundles.json to $MANIFEST_TAG"
+          else
+            echo "Manifest unchanged; skipping upload."
+          fi
 
       - name: Commit updated pins + manifest
         run: |
