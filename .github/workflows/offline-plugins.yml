@@ -1,0 +1,145 @@
+name: Offline DSH plugin bundles
+
+# Periodically scans plugins.json (pinned versions), pulls the latest of each
+# plugin from npm/git, repackages ONLY the changed ones into offline
+# dependency-embedded .tgz, regenerates bundles.json, publishes only the
+# changed tarballs to a NEW dated Release, then commits the updated pins +
+# manifest. Unchanged plugins keep the downloadUrl of the older release that
+# last built them; a separate workflow (cleanup-releases.yml) prunes releases
+# that are no longer referenced. Nothing is re-downloaded from old releases:
+# the previous manifest is taken from the checked-out bundles.json.
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # daily at 03:17 UTC
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: 'Optional single plugin id to build (blank = all changed)'
+        required: false
+        default: ''
+      force:
+        description: 'Force rebuild even if the pinned version is unchanged'
+        type: boolean
+        required: false
+        default: false
+  push:
+    branches: [main, master]
+    paths:
+      - 'plugins.json'
+      - 'scripts/**'
+      - '.github/workflows/offline-plugins.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: offline-dsh-plugins
+  cancel-in-progress: true
+
+env:
+  SERVER_URL: ${{ github.server_url }}
+  REPO_SLUG: ${{ github.repository }}
+  MANIFEST_TAG: bundles-manifest
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+
+      - name: Snapshot previous manifest (for URL carry-over)
+        run: cp bundles.json _prev_bundles.json
+
+      - name: Repackage changed plugins (pins live in plugins.json)
+        id: rep
+        run: |
+          set -e
+          ARGS="--trust-lock --matrix-out _changed.json"
+          if [ -n "${{ github.event.inputs.plugin }}" ]; then ARGS="$ARGS --plugin ${{ github.event.inputs.plugin }}"; fi
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          node scripts/repackage.mjs $ARGS
+
+      - name: Compute dated release tag
+        run: echo "NEW_TAG=bundles-$(TZ='Asia/Shanghai' date +%Y%m%d)" >> "$GITHUB_ENV"
+
+      - name: Generate offline bundle manifest (bundles.json)
+        run: |
+          set -e
+          export CHANGED_IDS="$(node -e "process.stdout.write((require('./_changed.json')||[]).join(','))")"
+          export BUNDLE_BASE_URL="${SERVER_URL}/${REPO_SLUG}/releases/download/${NEW_TAG}"
+          export PREV_BUNDLES=_prev_bundles.json
+          node scripts/build-bundles.mjs
+
+      - name: Verify offline install + import audit
+        run: |
+          set -e
+          for f in $(find dist -name '*.tgz' 2>/dev/null); do
+            echo "Verifying $f"
+            node scripts/verify.mjs "$f"
+          done
+
+      - name: Generate per-tgz checksums
+        run: |
+          set -e
+          mkdir -p dist
+          for f in $(find dist -name '*.tgz' 2>/dev/null); do sha256sum "$f" | awk -v b="$(basename "$f")" '{print $1"  "b}' > "$f.sha256"; done
+          cp bundles.json dist/
+
+      - name: Publish manifest to fixed release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          CREATED=0
+          if ! gh release view "$MANIFEST_TAG" >/dev/null 2>&1; then
+            gh release create "$MANIFEST_TAG" \
+              --title "DSH plugin bundles manifest" \
+              --notes "Stable, always-current bundles.json (the full offline manifest). Tarballs live in dated releases referenced by each plugin's downloadUrl."
+            CREATED=1
+          fi
+          if [ "$CREATED" = "1" ] || ! cmp -s dist/bundles.json _prev_bundles.json; then
+            gh release upload "$MANIFEST_TAG" dist/bundles.json --clobber
+            echo "Uploaded bundles.json to $MANIFEST_TAG"
+          else
+            echo "Manifest unchanged; skipping upload."
+          fi
+
+      - name: Publish changed tarballs to the dated release (create or reuse)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          CHANGED=$(node -e "process.stdout.write(String((require('./_changed.json')||[]).length))")
+          if [ "$CHANGED" = "0" ]; then
+            echo "No plugin changes; nothing to publish."
+            exit 0
+          fi
+          gh release view "$NEW_TAG" >/dev/null 2>&1 || \
+            gh release create "$NEW_TAG" \
+              --title "DSH plugin bundles $(TZ='Asia/Shanghai' date +%Y-%m-%d) (run ${GITHUB_RUN_NUMBER})" \
+              --notes "Incremental release: only the tarballs rebuilt in this run are attached. The current full manifest lives in the repository as bundles.json; each plugin's downloadUrl points at the release that holds its current tarball."
+          gh release upload "$NEW_TAG" \
+            $(find dist -name '*.tgz') \
+            $(find dist -name '*.tgz.sha256') \
+            dist/bundles.json \
+            --clobber
+
+      - name: Commit updated pins + manifest
+        run: |
+          set -e
+          git config user.name "dsh-plugin-bot"
+          git config user.email "dsh-plugin-bot@users.noreply.github.com"
+          git add plugins.json bundles.json
+          if git diff --cached --quiet; then
+            echo "No changes to pins/manifest."
+          else
+            git commit -m "chore: update pinned DSH plugins [skip ci]"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi

@@ -1,0 +1,77 @@
+name: Prune unreferenced plugin bundle releases
+
+# Deletes dated bundle releases that the current bundles.json no longer
+# references (each plugin points at exactly one release via downloadUrl). Runs
+# on a longer interval than the build. Safety: always keep the newest
+# KEEP_LAST releases and anything created within the last 48h, never delete a
+# referenced release, and share the build's concurrency group so it never
+# races a publish.
+
+on:
+  schedule:
+    - cron: '0 4 * * 0' # weekly, Sunday 04:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only log what would be deleted'
+        type: boolean
+        required: false
+        default: false
+      keep_last:
+        description: 'Always keep this many most-recent releases (safety)'
+        type: string
+        required: false
+        default: '5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: offline-dsh-plugins
+  cancel-in-progress: false
+
+env:
+  MANIFEST_TAG: bundles-manifest
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compute referenced release tags
+        run: |
+          set -e
+          node -e 'const b=require("./bundles.json");const s=new Set();for(const p of (b.plugins||[])){for(const u of [p.downloadUrl,p.checksumUrl]){if(!u)continue;const m=u.match(/\/releases\/download\/([^/]+)\//);if(m)s.add(m[1]);}}process.stdout.write([...s].sort().join("\n"))' > _referenced.txt
+          echo "Referenced tags:"; cat _referenced.txt; echo "---"
+
+      - name: Select and prune
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          KEEP_LAST: ${{ github.event.inputs.keep_last }}
+        run: |
+          set -e
+          gh release list --limit 500 --json tagName,createdAt > _releases.json
+          KEEP_LAST="${KEEP_LAST:-5}" node -e '
+            const fs=require("fs");
+            const referenced=new Set(fs.readFileSync("_referenced.txt","utf8").split("\n").map(s=>s.trim()).filter(Boolean));
+            const rows=JSON.parse(fs.readFileSync("_releases.json","utf8")).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));
+            const keep=new Set(referenced);
+            if(process.env.MANIFEST_TAG) keep.add(process.env.MANIFEST_TAG);
+            const kl=Number(process.env.KEEP_LAST||5);
+            rows.slice(0,kl).forEach(r=>keep.add(r.tagName));
+            const cutoff=Date.now()-48*3600*1000;
+            const del=rows.filter(r=>!keep.has(r.tagName) && Date.parse(r.createdAt)<=cutoff).map(r=>r.tagName);
+            fs.writeFileSync("_delete.txt", del.join("\n"));
+            console.log("referenced:", ([...referenced].join(",")||"(none)"));
+            console.log("keep newest "+kl+":", (rows.slice(0,kl).map(r=>r.tagName).join(",")||"(none)"));
+            console.log("will delete:", (del.join(",")||"(none)"));
+          '
+          if [ ! -s _delete.txt ]; then echo "Nothing to delete."; exit 0; fi
+          if [ "$DRY_RUN" = "true" ]; then echo "DRY RUN - skipping deletion"; cat _delete.txt; exit 0; fi
+          while IFS= read -r tag; do
+            [ -z "$tag" ] && continue
+            echo "Deleting release $tag"
+            gh release delete "$tag" --yes --cleanup-tag
+          done < _delete.txt

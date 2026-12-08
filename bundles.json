@@ -1,0 +1,52 @@
+{
+  "note": "Dependency-embedded offline tarballs. `dsh plugin` REQUIRES --profile <name> (typically web or desktop). Resolve each plugin's current downloadUrl here (this manifest lives in the repo and points at per-release tarballs); install e.g. `dsh plugin --profile desktop add <downloadUrl>`. Each tarball has a matching `<tgz>.sha256`.",
+  "profiles": [
+    "web",
+    "desktop"
+  ],
+  "plugins": [
+    {
+      "id": "dsh-context",
+      "name": "dsh-context",
+      "version": "0.91.1",
+      "tgz": "dsh-context-0.91.1.tgz",
+      "sha256": "c4003b03945fdb61187ad472a787affadd1cf8c957cb71d738b3cd9fe3a69593",
+      "sha256File": "dsh-context-0.91.1.tgz.sha256",
+      "size": 1593979,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-context-0.91.1.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-context-0.91.1.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-context-0.91.1.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-context-0.91.1.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-context-0.91.1.tgz"
+    },
+    {
+      "id": "dsh-better-edit",
+      "name": "dsh-better-edit",
+      "version": "1.5.2",
+      "tgz": "dsh-better-edit-1.5.2.tgz",
+      "sha256": "3ee8ddcf8f4d4b1859f9cf0902a9f811109597b856c5281a0b1aa6d89c1afc54",
+      "sha256File": "dsh-better-edit-1.5.2.tgz.sha256",
+      "size": 1913106,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-better-edit-1.5.2.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-better-edit-1.5.2.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-better-edit-1.5.2.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-better-edit-1.5.2.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-better-edit-1.5.2.tgz"
+    },
+    {
+      "id": "harnessmm-desktop",
+      "name": "dsh-harnessmm",
+      "version": "0.1.1-dev.20261208.39d9559f",
+      "commit": "39d9559fda60ab475f483671eb7de9a7ce0951b6",
+      "tgz": "dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz",
+      "sha256": "693bee5207890a288e0c72dfb96cbb2748b77af30af33623540d905ac4dc5dd6",
+      "sha256File": "dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz.sha256",
+      "size": 37321,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/offline-plugins-latest/dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/offline-plugins-latest/dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/offline-plugins-latest/dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/offline-plugins-latest/dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/offline-plugins-latest/dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz"
+    }
+  ]
+}

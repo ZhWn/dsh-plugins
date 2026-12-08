@@ -1,0 +1,18 @@
+{
+  "name": "dsh-offline-plugin-builder",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Periodically repackages published DSH plugins into offline, build-free, dependency-embedded tarballs and uploads them to GitHub Releases.",
+  "license": "MIT",
+  "author": "zhwn",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "repackage": "node scripts/repackage.mjs",
+    "repackage:all": "node scripts/repackage.mjs",
+    "bundles": "node scripts/build-bundles.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

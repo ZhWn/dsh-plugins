@@ -1,0 +1,135 @@
+{
+  "defaults": {
+    "outDir": "dist"
+  },
+  "plugins": [
+    {
+      "id": "dsh-context",
+      "source": {
+        "type": "npm",
+        "name": "dsh-context"
+      },
+      "build": false,
+      "catalog": {
+        "title": {
+          "en": "dsh-context",
+          "zh": "dsh-context 上下文管理"
+        },
+        "description": {
+          "en": "Context management and automatic compaction plugin for DeepSeek Harness.",
+          "zh": "DeepSeek Harness 的上下文管理与自动压缩插件。"
+        },
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "context"
+        ],
+        "homepage": "https://github.com/bowenliang123/dsh-context"
+      },
+      "lock": {
+        "version": "0.91.1",
+        "baseVersion": "0.91.1",
+        "name": "dsh-context",
+        "publishTimestamp": 1796692498,
+        "engines": {
+          "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.2.3-alpha.4"
+        },
+        "resolvedAt": "2026-12-08T16:22:39.827Z",
+        "artifact": {
+          "tgz": "dsh-context-0.91.1.tgz",
+          "sha256": "c4003b03945fdb61187ad472a787affadd1cf8c957cb71d738b3cd9fe3a69593",
+          "size": 1593979,
+          "builtAt": "2026-12-08T16:22:39.827Z"
+        }
+      }
+    },
+    {
+      "id": "dsh-better-edit",
+      "source": {
+        "type": "npm",
+        "name": "dsh-better-edit"
+      },
+      "build": false,
+      "catalog": {
+        "title": {
+          "en": "dsh-better-edit",
+          "zh": "dsh-better-edit 增强编辑"
+        },
+        "description": {
+          "en": "Hashline-anchored, safer edit tool for DeepSeek Harness.",
+          "zh": "基于哈希锚点的更安全的编辑工具。"
+        },
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "edit"
+        ],
+        "homepage": "https://github.com/Rianico/dsh-better-edit"
+      },
+      "lock": {
+        "version": "1.5.2",
+        "baseVersion": "1.5.2",
+        "name": "dsh-better-edit",
+        "publishTimestamp": 1796660088,
+        "engines": {},
+        "resolvedAt": "2026-12-08T16:24:52.250Z",
+        "artifact": {
+          "tgz": "dsh-better-edit-1.5.2.tgz",
+          "sha256": "3ee8ddcf8f4d4b1859f9cf0902a9f811109597b856c5281a0b1aa6d89c1afc54",
+          "size": 1913106,
+          "builtAt": "2026-12-08T16:24:52.250Z"
+        }
+      }
+    },
+    {
+      "id": "harnessmm-desktop",
+      "source": {
+        "type": "git",
+        "repo": "https://github.com/YuhuaJiang2002/HarnessMM.git",
+        "ref": "main",
+        "subdir": "dsh-plugin/harnessmm-desktop"
+      },
+      "build": false,
+      "catalog": {
+        "title": {
+          "en": "HarnessMM",
+          "zh": "HarnessMM 控制器"
+        },
+        "description": {
+          "en": "HarnessMM controller / action-bank plugin for DeepSeek Harness.",
+          "zh": "HarnessMM 控制器 / 动作库插件。"
+        },
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "harnessmm"
+        ],
+        "homepage": "https://github.com/YuhuaJiang2002/HarnessMM"
+      },
+      "lock": {
+        "version": "0.1.1-dev.20261208.39d9559f",
+        "baseVersion": "0.1.1",
+        "ref": "main",
+        "commit": "39d9559fda60ab475f483671eb7de9a7ce0951b6",
+        "name": "dsh-harnessmm",
+        "publishTimestamp": 1796744366,
+        "engines": {
+          "dsh": ">=0.2.1-rc.5 <0.3.0"
+        },
+        "resolvedAt": "2026-12-08T15:39:28.559Z",
+        "artifact": {
+          "tgz": "dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz",
+          "sha256": "693bee5207890a288e0c72dfb96cbb2748b77af30af33623540d905ac4dc5dd6",
+          "size": 37321,
+          "builtAt": "2026-12-08T15:39:28.559Z"
+        }
+      }
+    }
+  ]
+}

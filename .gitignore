@@ -1,0 +1,12 @@
+node_modules/
+dist/
+_prev/
+_scratch/
+plugins-state.json
+*.log
+.DS_Store
+_prev_bundles.json
+_changed.json
+_referenced.txt
+_releases.json
+_delete.txt
