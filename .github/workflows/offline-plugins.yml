@@ -109,7 +109,6 @@ jobs:
           gh release upload "$NEW_TAG" \
             $(find dist -name '*.tgz') \
             $(find dist -name '*.tgz.sha256') \
-            dist/bundles.json \
             --clobber
 
       - name: Publish manifest to fixed release
