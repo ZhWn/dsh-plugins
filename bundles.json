@@ -61,6 +61,20 @@
       "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz",
       "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz",
       "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz"
+    },
+    {
+      "id": "dsh-plugin-message-edit",
+      "name": "dsh-plugin-message-edit",
+      "version": "1.7.0",
+      "tgz": "dsh-plugin-message-edit-1.7.0.tgz",
+      "sha256": "c4f8fefab4f31faca17b5df1c45cc91e885e61549d1094a9234824c16910a937",
+      "sha256File": "dsh-plugin-message-edit-1.7.0.tgz.sha256",
+      "size": 99802,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-plugin-message-edit-1.7.0.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-plugin-message-edit-1.7.0.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-plugin-message-edit-1.7.0.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-plugin-message-edit-1.7.0.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-plugin-message-edit-1.7.0.tgz"
     }
   ]
 }

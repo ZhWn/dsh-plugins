@@ -199,6 +199,22 @@
           "branch"
         ],
         "homepage": "https://github.com/SpookySandwich/dsh-plugin-message-edit"
+      },
+      "lock": {
+        "version": "1.7.0",
+        "baseVersion": "1.7.0",
+        "name": "dsh-plugin-message-edit",
+        "publishTimestamp": 1796164279,
+        "engines": {
+          "dsh": ">=0.2.0-rc.2 <0.3.0-0 || 0.2.1-rc.2 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.2.3-alpha.1 || 0.2.3-alpha.2 || 0.2.3-alpha.3"
+        },
+        "resolvedAt": "2026-12-09T07:02:47.518Z",
+        "artifact": {
+          "tgz": "dsh-plugin-message-edit-1.7.0.tgz",
+          "sha256": "c4f8fefab4f31faca17b5df1c45cc91e885e61549d1094a9234824c16910a937",
+          "size": 99802,
+          "builtAt": "2026-12-09T07:02:47.518Z"
+        }
       }
     }
   ]
