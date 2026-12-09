@@ -130,6 +130,33 @@
           "builtAt": "2026-12-08T16:34:19.277Z"
         }
       }
+    },
+    {
+      "id": "dsh-prompt-rewriter",
+      "source": {
+        "type": "npm",
+        "name": "dsh-prompt-rewriter"
+      },
+      "build": false,
+      "catalog": {
+        "title": {
+          "en": "Prompt Rewriter",
+          "zh": "dsh-prompt-rewriter 提示词改写"
+        },
+        "description": {
+          "en": "One-click prompt enhancement beside the DeepSeek Harness composer: rewrites a draft in place without sending it.",
+          "zh": "在 DeepSeek Harness 输入框旁一键增强提示词：原地改写草稿而不发送。"
+        },
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "prompt",
+          "prompt-engineering"
+        ],
+        "homepage": "https://github.com/huaguoxingkong/dsh-prompt-rewriter"
+      }
     }
   ]
 }
