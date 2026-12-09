@@ -173,6 +173,34 @@
           "builtAt": "2026-12-09T02:57:58.500Z"
         }
       }
+    },
+    {
+      "id": "dsh-easyrewrite",
+      "source": {
+        "type": "npm",
+        "name": "dsh-easyrewrite"
+      },
+      "build": false,
+      "catalog": {
+        "title": {
+          "en": "EasyRewrite",
+          "zh": "dsh-easyrewrite 消息重编辑"
+        },
+        "description": {
+          "en": "Seamless message recall and re-edit for DSH Web — native bubble editing, undo/rollback, version pager and rich settings.",
+          "zh": "为 DSH Web 提供顺滑的消息撤回与重编辑：气泡内原生编辑、撤销/回滚、版本翻页与丰富设置。"
+        },
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "edit",
+          "rewrite",
+          "recall"
+        ],
+        "homepage": "https://github.com/Renzic-Stone/DSH-EasyRewrite"
+      }
     }
   ]
 }
