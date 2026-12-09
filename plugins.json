@@ -156,6 +156,22 @@
           "prompt-engineering"
         ],
         "homepage": "https://github.com/huaguoxingkong/dsh-prompt-rewriter"
+      },
+      "lock": {
+        "version": "1.10.2",
+        "baseVersion": "1.10.2",
+        "name": "dsh-prompt-rewriter",
+        "publishTimestamp": 1795866895,
+        "engines": {
+          "dsh": ">=0.1.0"
+        },
+        "resolvedAt": "2026-12-09T02:57:58.500Z",
+        "artifact": {
+          "tgz": "dsh-prompt-rewriter-1.10.2.tgz",
+          "sha256": "a01de26f6371ff0ced3e87cbdf159e3dda0b73348c1ebcfa9ee126078b246d08",
+          "size": 688156,
+          "builtAt": "2026-12-09T02:57:58.500Z"
+        }
       }
     }
   ]

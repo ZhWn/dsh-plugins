@@ -47,6 +47,20 @@
       "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz",
       "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz",
       "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz"
+    },
+    {
+      "id": "dsh-prompt-rewriter",
+      "name": "dsh-prompt-rewriter",
+      "version": "1.10.2",
+      "tgz": "dsh-prompt-rewriter-1.10.2.tgz",
+      "sha256": "a01de26f6371ff0ced3e87cbdf159e3dda0b73348c1ebcfa9ee126078b246d08",
+      "sha256File": "dsh-prompt-rewriter-1.10.2.tgz.sha256",
+      "size": 688156,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz"
     }
   ]
 }
