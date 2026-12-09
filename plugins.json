@@ -173,6 +173,33 @@
           "builtAt": "2026-12-09T02:57:58.500Z"
         }
       }
+    },
+    {
+      "id": "dsh-plugin-message-edit",
+      "source": {
+        "type": "npm",
+        "name": "dsh-plugin-message-edit"
+      },
+      "build": false,
+      "catalog": {
+        "title": {
+          "en": "Message Edit",
+          "zh": "dsh-plugin-message-edit 消息编辑"
+        },
+        "description": {
+          "en": "ChatGPT-style message editing for DeepSeek Harness: edit a past prompt to rewind and branch the conversation, switch versions with a counter under the bubble, and browse branches in a tree.",
+          "zh": "为 DeepSeek Harness 提供 ChatGPT 风格的消息编辑：编辑历史提示词即可回退并分支对话，在气泡下方通过计数切换版本，并在树状视图中浏览分支。"
+        },
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "message-edit",
+          "branch"
+        ],
+        "homepage": "https://github.com/SpookySandwich/dsh-plugin-message-edit"
+      }
     }
   ]
 }
