@@ -61,6 +61,20 @@
       "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz",
       "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz",
       "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz"
+    },
+    {
+      "id": "dsh-easyrewrite",
+      "name": "dsh-easyrewrite",
+      "version": "3.1.0",
+      "tgz": "dsh-easyrewrite-3.1.0.tgz",
+      "sha256": "adbb8d673b9e41e370b03bf9c0ca7eebe795f444f1af30a29af2fa2eccd3a4b7",
+      "sha256File": "dsh-easyrewrite-3.1.0.tgz.sha256",
+      "size": 657271,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-easyrewrite-3.1.0.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-easyrewrite-3.1.0.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-easyrewrite-3.1.0.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-easyrewrite-3.1.0.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-easyrewrite-3.1.0.tgz"
     }
   ]
 }
