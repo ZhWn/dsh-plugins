@@ -29,19 +29,19 @@
         "homepage": "https://github.com/bowenliang123/dsh-context"
       },
       "lock": {
-        "version": "0.91.1",
-        "baseVersion": "0.91.1",
+        "version": "0.92.0",
+        "baseVersion": "0.92.0",
         "name": "dsh-context",
-        "publishTimestamp": 1796692498,
+        "publishTimestamp": 1796793415,
         "engines": {
           "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.2.3-alpha.4"
         },
-        "resolvedAt": "2026-12-08T16:34:13.784Z",
+        "resolvedAt": "2026-12-09T16:50:57.166Z",
         "artifact": {
-          "tgz": "dsh-context-0.91.1.tgz",
-          "sha256": "64b46b878f4e1cbab4210a3e73cd4b42f92b6097bda3c782166df64336c1b9c1",
-          "size": 1593845,
-          "builtAt": "2026-12-08T16:34:13.784Z"
+          "tgz": "dsh-context-0.92.0.tgz",
+          "sha256": "02f8b590083c48e636996d7ddf919e24909bcd4b5eb238eaf4d8b39fc4be3802",
+          "size": 1596854,
+          "builtAt": "2026-12-09T16:50:57.166Z"
         }
       }
     },
@@ -158,19 +158,19 @@
         "homepage": "https://github.com/huaguoxingkong/dsh-prompt-rewriter"
       },
       "lock": {
-        "version": "1.10.2",
-        "baseVersion": "1.10.2",
+        "version": "1.10.3",
+        "baseVersion": "1.10.3",
         "name": "dsh-prompt-rewriter",
-        "publishTimestamp": 1795866895,
+        "publishTimestamp": 1796834880,
         "engines": {
           "dsh": ">=0.1.0"
         },
-        "resolvedAt": "2026-12-09T02:57:58.500Z",
+        "resolvedAt": "2026-12-09T16:50:59.695Z",
         "artifact": {
-          "tgz": "dsh-prompt-rewriter-1.10.2.tgz",
-          "sha256": "a01de26f6371ff0ced3e87cbdf159e3dda0b73348c1ebcfa9ee126078b246d08",
-          "size": 688156,
-          "builtAt": "2026-12-09T02:57:58.500Z"
+          "tgz": "dsh-prompt-rewriter-1.10.3.tgz",
+          "sha256": "2e444dc1d089c0eba2fecf9f7b27a12785baf181588b820e1fe4f59dd339d8a9",
+          "size": 689825,
+          "builtAt": "2026-12-09T16:50:59.695Z"
         }
       }
     },

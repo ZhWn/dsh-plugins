@@ -8,16 +8,16 @@
     {
       "id": "dsh-context",
       "name": "dsh-context",
-      "version": "0.91.1",
-      "tgz": "dsh-context-0.91.1.tgz",
-      "sha256": "64b46b878f4e1cbab4210a3e73cd4b42f92b6097bda3c782166df64336c1b9c1",
-      "sha256File": "dsh-context-0.91.1.tgz.sha256",
-      "size": 1593845,
-      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-context-0.91.1.tgz",
-      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-context-0.91.1.tgz.sha256",
-      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-context-0.91.1.tgz",
-      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-context-0.91.1.tgz",
-      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-context-0.91.1.tgz"
+      "version": "0.92.0",
+      "tgz": "dsh-context-0.92.0.tgz",
+      "sha256": "02f8b590083c48e636996d7ddf919e24909bcd4b5eb238eaf4d8b39fc4be3802",
+      "sha256File": "dsh-context-0.92.0.tgz.sha256",
+      "size": 1596854,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-context-0.92.0.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-context-0.92.0.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-context-0.92.0.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-context-0.92.0.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-context-0.92.0.tgz"
     },
     {
       "id": "dsh-better-edit",
@@ -51,16 +51,16 @@
     {
       "id": "dsh-prompt-rewriter",
       "name": "dsh-prompt-rewriter",
-      "version": "1.10.2",
-      "tgz": "dsh-prompt-rewriter-1.10.2.tgz",
-      "sha256": "a01de26f6371ff0ced3e87cbdf159e3dda0b73348c1ebcfa9ee126078b246d08",
-      "sha256File": "dsh-prompt-rewriter-1.10.2.tgz.sha256",
-      "size": 688156,
-      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz",
-      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz.sha256",
-      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz",
-      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz",
-      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-prompt-rewriter-1.10.2.tgz"
+      "version": "1.10.3",
+      "tgz": "dsh-prompt-rewriter-1.10.3.tgz",
+      "sha256": "2e444dc1d089c0eba2fecf9f7b27a12785baf181588b820e1fe4f59dd339d8a9",
+      "sha256File": "dsh-prompt-rewriter-1.10.3.tgz.sha256",
+      "size": 689825,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.10.3.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.10.3.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.10.3.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.10.3.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.10.3.tgz"
     },
     {
       "id": "dsh-plugin-message-edit",
