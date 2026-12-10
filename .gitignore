@@ -7,6 +7,7 @@ plugins-state.json
 .DS_Store
 _prev_bundles.json
 _changed.json
+_failed.json
 _referenced.txt
 _releases.json
 _delete.txt

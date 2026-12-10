@@ -14,7 +14,8 @@
 | `scripts/repackage.mjs` | 核心：版本检测 →（必要时构建）→ 内嵌依赖 → 重写清单 → 导入审计 → 产出 tgz，并把新版本写回 `plugins.json` 的 `lock` |
 | `scripts/build-bundles.mjs` | 由 `plugins.json` 的 lock 生成 `bundles.json`（离线清单） |
 | `.github/workflows/cleanup-releases.yml` | 定期清理不再被当前 `bundles.json` 引用的历史日期 Release（保留最近 N + 48h 宽限；**永不删固定 `bundles-manifest`**） |
-| `scripts/verify.mjs` | 校验：**死 registry + 全新 store** 下 pnpm 离线安装，并对安装后副本做导入审计 |
+| `scripts/verify.mjs` | 校验：**死 registry + 全新 store** 下 pnpm 离线安装，并对安装后副本做导入审计（`--verify` 时由 `repackage.mjs` 内联调用） |
+| `scripts/report-failures.mjs` | 把 `--failures-out` 的失败明细转成 CI error 注解 + Job Summary；**永不判红** |
 | `scripts/lib/*.mjs` | 子模块（source / vendor / manifest / import-audit / util） |
 | `.github/workflows/offline-plugins.yml` | CI：增量检测/打包/校验/生成清单/**提交回仓库**/**仅把变更产物发布到新的日期 Release**（未变插件 URL 指向旧 Release；另将 `bundles.json` 发布到固定 Release `bundles-manifest`） |
 | `bundles.json` | 生成物：全量最新离线清单（每插件 `downloadUrl` 指向其当前所在的日期 Release；含 sha256 / 校验文件名 / 安装命令） |
@@ -31,6 +32,9 @@ node scripts/repackage.mjs --print-json     # 打印 changed/skipped/built 摘�
 node scripts/repackage.mjs --check-only      # 只检测，不改动、不构建
 node scripts/repackage.mjs --force           # 忽略 pin，强制重建
 node scripts/repackage.mjs --plugin dsh-context
+node scripts/repackage.mjs --verify            # 打包后额外做「死 registry 离线安装 + 导入审计」，不过就丢弃该 tgz 并记为失败
+node scripts/repackage.mjs --tolerate-failures --failures-out _failed.json
+                                               # 个别插件失败不退出非 0，失败明细写入 JSON（CI 用法）
 
 # 由 lock 生成离线清单
 node scripts/build-bundles.mjs               # -> bundles.json
@@ -87,6 +91,7 @@ node scripts/verify.mjs dist/dsh-context/dsh-context-0.91.1.tgz
 3. **审计 & 打包**：静态遍历 server 入口导入图，断言每个 bare import 都是「Node 内置 / 宿主 peer / 已内嵌」，否则失败；`tar` 成 `.tgz`，并写回 `plugins.json` 的 `lock`。
 4. **生成清单**：`build-bundles.mjs` 由 lock 生成 `bundles.json`（未变插件沿用旧 Release 的 `downloadUrl`，变更插件指向新日期 Release）。
 5. **发布**：仅当有变更时新建日期 Release，只上传本次重建的 tgz + 其 `.tgz.sha256` + `bundles.json`；未变插件不重传。
+6. **故障隔离**：每个插件独立成败。任一插件在「版本检测 / 取源构建 / 导入审计 / 离线安装校验」任一步失败，只会被记为失败（**不写 pin、不留 tgz、不进清单**），其余插件照常 pin、打包、发布。CI 以 `--tolerate-failures --failures-out _failed.json` 执行，再由 `scripts/report-failures.mjs` 用 error 注解 + Job Summary 把失败摊开（**不判红，不阻塞整轮**）；`--matrix-out` 只列**真正打包成功**的插件，避免为缺失的 tgz 生成悬空 `downloadUrl`。
 
 ## bundles.json：离线分发清单
 

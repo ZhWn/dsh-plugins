@@ -7,6 +7,7 @@ import { npmLatestVersion, npmPackNpm, npmPackDir, extractTgz, gitClone, gitRemo
 import { vendorProdDeps } from './lib/vendor.mjs';
 import { rewriteManifest } from './lib/manifest.mjs';
 import { auditServerImports } from './lib/import-audit.mjs';
+import { verifyTgz } from './verify.mjs';
 
 function sha256File(p) {
   return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
@@ -114,6 +115,7 @@ export function repackagePlugin(cfg, defaults, latest) {
   }
 
   const outDir = path.resolve(defaults.outDir || 'dist', cfg.id);
+  rmrf(outDir); // never let a tarball from an earlier attempt reach the release
   ensureDir(outDir);
   const outTgz = path.join(outDir, `${pj.name}-${version}.tgz`);
   rmrf(outTgz);
@@ -154,6 +156,9 @@ function parseArgs(argv) {
     else if (t === '--no-write-config') a.noWriteConfig = true;
     else if (t === '--print-json') a.printJson = true;
     else if (t === '--trust-lock') a.trustLock = true;
+    else if (t === '--failures-out') a.failuresOut = argv[++i];
+    else if (t === '--tolerate-failures') a.tolerateFailures = true;
+    else if (t === '--verify') a.verify = true;
   }
   return a;
 }
@@ -202,6 +207,17 @@ async function main() {
 
     try {
       const r = repackagePlugin(cfg, defaults, latest);
+      if (args.verify) {
+        log(`[${cfg.id}] verifying offline install`);
+        try {
+          verifyTgz(r.outTgz);
+        } catch (e) {
+          // A tarball that cannot be installed offline must never be published
+          // nor pinned; drop it and count the plugin as failed instead.
+          rmrf(path.dirname(r.outTgz));
+          throw new Error('verify failed: ' + e.message);
+        }
+      }
       built.push({ id: cfg.id, version: r.version, tgz: r.tgz, sha256: r.sha256 });
       // Persist the pin + artifact record directly into plugins.json.
       cfg.lock = {
@@ -221,22 +237,41 @@ async function main() {
     }
   }
 
-  if (pinsUpdated && !args.checkOnly && !args.noWriteConfig) {
-    writeJson(confPath, conf);
-    log('updated version pins in plugins.json');
-  }
-
   if (args.matrixOut) {
     const mp = path.resolve(args.matrixOut);
     ensureDir(path.dirname(mp));
-    fs.writeFileSync(mp, JSON.stringify(changed));
+    // ONLY successfully built plugins are announced here: the workflow uses this
+    // list to pick what lands in the new release, so a failed plugin must never
+    // appear (that would publish a dangling downloadUrl for a missing tarball).
+    // --check-only has no build phase, so it reports the ids that WOULD be built.
+    const matrix = args.checkOnly ? changed : built.map((b) => b.id);
+    fs.writeFileSync(mp, JSON.stringify(matrix));
+  }
+
+  if (args.failuresOut) {
+    const fp = path.resolve(args.failuresOut);
+    ensureDir(path.dirname(fp));
+    fs.writeFileSync(fp, JSON.stringify(failed, null, 2) + '\n');
+  }
+
+  if (pinsUpdated && !args.checkOnly && !args.noWriteConfig) {
+    writeJson(confPath, conf);
+    log('updated version pins in plugins.json');
   }
 
   const summary = { changed, skipped, built, failed, pinsUpdated };
   if (args.printJson) console.log(JSON.stringify(summary));
   else log(`changed=${JSON.stringify(changed)} skipped=${JSON.stringify(skipped)} built=${built.length} failed=${failed.length} pinsUpdated=${pinsUpdated}`);
 
-  if (failed.length) process.exitCode = 1;
+  if (failed.length) {
+    if (args.tolerateFailures) {
+      // Isolation: one broken upstream plugin must not block the other plugins'
+      // pins/release. The failure is still reported (and surfaced by CI).
+      log(`WARNING: ${failed.length} plugin(s) failed and were skipped: ${failed.map((f) => f.id).join(', ')}`);
+    } else {
+      process.exitCode = 1;
+    }
+  }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {

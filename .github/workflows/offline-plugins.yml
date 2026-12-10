@@ -8,7 +8,12 @@ name: Offline DSH plugin bundles
 # last built them; a separate workflow (cleanup-releases.yml) prunes releases
 # that are no longer referenced. Nothing is re-downloaded from old releases:
 # the previous manifest is taken from the checked-out bundles.json.
-
+#
+# FAILURE ISOLATION: plugins are built one at a time, and a plugin that fails
+# (broken upstream manifest, failing build, or a tarball that does not install
+# offline) is skipped on its own — no pin, no tarball, no manifest entry. The
+# other plugins are still pinned and published in the same run, and the failure
+# is surfaced as an error annotation + job summary by report-failures.mjs.
 on:
   schedule:
     - cron: '17 3 * * *' # daily at 03:17 UTC
@@ -61,7 +66,7 @@ jobs:
         id: rep
         run: |
           set -e
-          ARGS="--trust-lock --matrix-out _changed.json"
+          ARGS="--trust-lock --verify --tolerate-failures --matrix-out _changed.json --failures-out _failed.json"
           if [ -n "${{ github.event.inputs.plugin }}" ]; then ARGS="$ARGS --plugin ${{ github.event.inputs.plugin }}"; fi
           if [ "${{ github.event.inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
           node scripts/repackage.mjs $ARGS
@@ -77,13 +82,27 @@ jobs:
           export PREV_BUNDLES=_prev_bundles.json
           node scripts/build-bundles.mjs
 
-      - name: Verify offline install + import audit
+      # Each tarball is verified inline by `repackage.mjs --verify` (dead-registry
+      # pnpm install + import audit), so a tarball that cannot install offline is
+      # already excluded above. This step only guards the release matrix itself:
+      # every announced plugin must have exactly one tarball on disk, otherwise the
+      # release would carry a dangling downloadUrl.
+      - name: Check build outputs match the build matrix
         run: |
           set -e
-          for f in $(find dist -name '*.tgz' 2>/dev/null); do
-            echo "Verifying $f"
-            node scripts/verify.mjs "$f"
+          if [ ! -f _changed.json ]; then
+            echo "::error::missing _changed.json (repackage step did not complete)"
+            exit 1
+          fi
+          IDS="$(node -e "process.stdout.write((require('./_changed.json')||[]).join(' '))")"
+          for id in $IDS; do
+            n=$(find "dist/$id" -name '*.tgz' 2>/dev/null | wc -l)
+            if [ "$n" -ne 1 ]; then
+              echo "::error::expected exactly one tarball for $id, found $n"
+              exit 1
+            fi
           done
+          echo "release matrix: ${IDS:-<empty, nothing changed>}"
 
       - name: Generate per-tgz checksums
         run: |
@@ -142,3 +161,9 @@ jobs:
             git commit -m "chore: update pinned DSH plugins [skip ci]"
             git push origin HEAD:${GITHUB_REF_NAME}
           fi
+
+      # Runs even when an earlier step failed, and never fails the job itself:
+      # the round above already landed for every healthy plugin.
+      - name: Report plugin build failures (does not block the round)
+        if: always()
+        run: node scripts/report-failures.mjs _failed.json
