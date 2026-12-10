@@ -216,6 +216,33 @@
           "builtAt": "2026-12-09T07:02:47.518Z"
         }
       }
+    },
+    {
+      "id": "dsh-hashline-edittool",
+      "source": {
+        "type": "npm",
+        "name": "dsh-hashline-edittool"
+      },
+      "build": false,
+      "catalog": {
+        "title": {
+          "en": "Hashline Edit Tool",
+          "zh": "dsh-hashline-edittool 哈希锚点编辑"
+        },
+        "description": {
+          "en": "Hash-anchored read/edit/write/grep/rename/undo/ast/lsp tool family that shadows the built-in file tools, with matching web cards for diff review.",
+          "zh": "基于内容哈希锚点的 read/edit/write/grep/rename/undo/ast/lsp 工具族，接管内置文件工具，并附带网页端差异审阅卡片。"
+        },
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "hashline",
+          "edit"
+        ],
+        "homepage": "https://github.com/hyperion2144/dsh-hashline-edittool"
+      }
     }
   ]
 }
