@@ -75,6 +75,20 @@
       "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-plugin-message-edit-1.7.0.tgz",
       "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-plugin-message-edit-1.7.0.tgz",
       "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-plugin-message-edit-1.7.0.tgz"
+    },
+    {
+      "id": "dsh-hashline-edittool",
+      "name": "dsh-hashline-edittool",
+      "version": "0.11.7",
+      "tgz": "dsh-hashline-edittool-0.11.7.tgz",
+      "sha256": "055ee9f660721a2f8bd655722c44872872bedb6dd019a5cc5d7d2adfc32dbfd3",
+      "sha256File": "dsh-hashline-edittool-0.11.7.tgz.sha256",
+      "size": 9435528,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-hashline-edittool-0.11.7.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-hashline-edittool-0.11.7.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-hashline-edittool-0.11.7.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-hashline-edittool-0.11.7.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-hashline-edittool-0.11.7.tgz"
     }
   ]
 }
