@@ -71,17 +71,17 @@
         "homepage": "https://github.com/Rianico/dsh-better-edit"
       },
       "lock": {
-        "version": "1.5.2",
-        "baseVersion": "1.5.2",
+        "version": "1.6.0",
+        "baseVersion": "1.6.0",
         "name": "dsh-better-edit",
-        "publishTimestamp": 1796660088,
+        "publishTimestamp": 1796837459,
         "engines": {},
-        "resolvedAt": "2026-12-08T16:34:15.842Z",
+        "resolvedAt": "2026-12-10T10:27:05.841Z",
         "artifact": {
-          "tgz": "dsh-better-edit-1.5.2.tgz",
-          "sha256": "9cb7c5b8161c5fcce1ecd94565d0d1903f4c955e6aa8045819fe261f171a1f34",
-          "size": 1919809,
-          "builtAt": "2026-12-08T16:34:15.842Z"
+          "tgz": "dsh-better-edit-1.6.0.tgz",
+          "sha256": "65c2118f7b9fd9d849100b075f13e78c4dd16f660fea8a6f08b3eb5acc83a731",
+          "size": 1921724,
+          "builtAt": "2026-12-10T10:27:05.684Z"
         }
       }
     },
@@ -158,19 +158,19 @@
         "homepage": "https://github.com/huaguoxingkong/dsh-prompt-rewriter"
       },
       "lock": {
-        "version": "1.10.3",
-        "baseVersion": "1.10.3",
+        "version": "1.11.0",
+        "baseVersion": "1.11.0",
         "name": "dsh-prompt-rewriter",
-        "publishTimestamp": 1796834880,
+        "publishTimestamp": 1796885417,
         "engines": {
           "dsh": ">=0.1.0"
         },
-        "resolvedAt": "2026-12-09T16:50:59.695Z",
+        "resolvedAt": "2026-12-10T10:27:10.174Z",
         "artifact": {
-          "tgz": "dsh-prompt-rewriter-1.10.3.tgz",
-          "sha256": "2e444dc1d089c0eba2fecf9f7b27a12785baf181588b820e1fe4f59dd339d8a9",
-          "size": 689825,
-          "builtAt": "2026-12-09T16:50:59.695Z"
+          "tgz": "dsh-prompt-rewriter-1.11.0.tgz",
+          "sha256": "b2e8b2eaeb6bb5198b383d0da63ac32bd6fbda6069dc14be63bb422053d4d711",
+          "size": 693917,
+          "builtAt": "2026-12-10T10:27:10.082Z"
         }
       }
     },

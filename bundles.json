@@ -22,16 +22,16 @@
     {
       "id": "dsh-better-edit",
       "name": "dsh-better-edit",
-      "version": "1.5.2",
-      "tgz": "dsh-better-edit-1.5.2.tgz",
-      "sha256": "9cb7c5b8161c5fcce1ecd94565d0d1903f4c955e6aa8045819fe261f171a1f34",
-      "sha256File": "dsh-better-edit-1.5.2.tgz.sha256",
-      "size": 1919809,
-      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-better-edit-1.5.2.tgz",
-      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-better-edit-1.5.2.tgz.sha256",
-      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-better-edit-1.5.2.tgz",
-      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-better-edit-1.5.2.tgz",
-      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261209/dsh-better-edit-1.5.2.tgz"
+      "version": "1.6.0",
+      "tgz": "dsh-better-edit-1.6.0.tgz",
+      "sha256": "65c2118f7b9fd9d849100b075f13e78c4dd16f660fea8a6f08b3eb5acc83a731",
+      "sha256File": "dsh-better-edit-1.6.0.tgz.sha256",
+      "size": 1921724,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-better-edit-1.6.0.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-better-edit-1.6.0.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-better-edit-1.6.0.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-better-edit-1.6.0.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-better-edit-1.6.0.tgz"
     },
     {
       "id": "harnessmm-desktop",
@@ -51,16 +51,16 @@
     {
       "id": "dsh-prompt-rewriter",
       "name": "dsh-prompt-rewriter",
-      "version": "1.10.3",
-      "tgz": "dsh-prompt-rewriter-1.10.3.tgz",
-      "sha256": "2e444dc1d089c0eba2fecf9f7b27a12785baf181588b820e1fe4f59dd339d8a9",
-      "sha256File": "dsh-prompt-rewriter-1.10.3.tgz.sha256",
-      "size": 689825,
-      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.10.3.tgz",
-      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.10.3.tgz.sha256",
-      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.10.3.tgz",
-      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.10.3.tgz",
-      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.10.3.tgz"
+      "version": "1.11.0",
+      "tgz": "dsh-prompt-rewriter-1.11.0.tgz",
+      "sha256": "b2e8b2eaeb6bb5198b383d0da63ac32bd6fbda6069dc14be63bb422053d4d711",
+      "sha256File": "dsh-prompt-rewriter-1.11.0.tgz.sha256",
+      "size": 693917,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.11.0.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.11.0.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.11.0.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.11.0.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261210/dsh-prompt-rewriter-1.11.0.tgz"
     },
     {
       "id": "dsh-plugin-message-edit",
