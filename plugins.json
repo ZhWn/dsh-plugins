@@ -29,19 +29,19 @@
         "homepage": "https://github.com/bowenliang123/dsh-context"
       },
       "lock": {
-        "version": "0.92.0",
-        "baseVersion": "0.92.0",
+        "version": "0.93.0",
+        "baseVersion": "0.93.0",
         "name": "dsh-context",
-        "publishTimestamp": 1796793415,
+        "publishTimestamp": 1796965278,
         "engines": {
           "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.2.3-alpha.4"
         },
-        "resolvedAt": "2026-12-09T16:50:57.166Z",
+        "resolvedAt": "2026-12-11T19:41:15.669Z",
         "artifact": {
-          "tgz": "dsh-context-0.92.0.tgz",
-          "sha256": "02f8b590083c48e636996d7ddf919e24909bcd4b5eb238eaf4d8b39fc4be3802",
-          "size": 1596854,
-          "builtAt": "2026-12-09T16:50:57.166Z"
+          "tgz": "dsh-context-0.93.0.tgz",
+          "sha256": "0e8a492001fa0742ad37acebe5742afc266f87f0685761e84359a469e7d97fa6",
+          "size": 1608654,
+          "builtAt": "2026-12-11T19:41:15.479Z"
         }
       }
     },
@@ -71,17 +71,17 @@
         "homepage": "https://github.com/Rianico/dsh-better-edit"
       },
       "lock": {
-        "version": "1.6.0",
-        "baseVersion": "1.6.0",
+        "version": "1.7.0",
+        "baseVersion": "1.7.0",
         "name": "dsh-better-edit",
-        "publishTimestamp": 1796837459,
+        "publishTimestamp": 1797012414,
         "engines": {},
-        "resolvedAt": "2026-12-10T10:27:05.841Z",
+        "resolvedAt": "2026-12-11T19:41:18.699Z",
         "artifact": {
-          "tgz": "dsh-better-edit-1.6.0.tgz",
-          "sha256": "65c2118f7b9fd9d849100b075f13e78c4dd16f660fea8a6f08b3eb5acc83a731",
-          "size": 1921724,
-          "builtAt": "2026-12-10T10:27:05.684Z"
+          "tgz": "dsh-better-edit-1.7.0.tgz",
+          "sha256": "dd52ea648f047dc83c8bdbd37d2b444872e92cc162553055cfd42e3271e77742",
+          "size": 2524190,
+          "builtAt": "2026-12-11T19:41:18.439Z"
         }
       }
     },
@@ -113,21 +113,21 @@
         "homepage": "https://github.com/YuhuaJiang2002/HarnessMM"
       },
       "lock": {
-        "version": "0.1.1-dev.20261208.39d9559f",
+        "version": "0.1.1-dev.20261211.6467fb9e",
         "baseVersion": "0.1.1",
         "ref": "main",
-        "commit": "39d9559fda60ab475f483671eb7de9a7ce0951b6",
+        "commit": "6467fb9e3c71521d037a9b8384528a81971c43ff",
         "name": "dsh-harnessmm",
-        "publishTimestamp": 1796747656,
+        "publishTimestamp": 1797018079,
         "engines": {
           "dsh": ">=0.2.1-rc.5 <0.3.0"
         },
-        "resolvedAt": "2026-12-08T16:34:19.277Z",
+        "resolvedAt": "2026-12-11T19:41:24.248Z",
         "artifact": {
-          "tgz": "dsh-harnessmm-0.1.1-dev.20261208.39d9559f.tgz",
-          "sha256": "d7991866203c5e724885ab14be74c690680a2cfc577437621e32a310fa9efe04",
-          "size": 37319,
-          "builtAt": "2026-12-08T16:34:19.277Z"
+          "tgz": "dsh-harnessmm-0.1.1-dev.20261211.6467fb9e.tgz",
+          "sha256": "1e28a5a71c279c35a43cfa557df954d70764ec9f810fc6e72665b1fb1d2d8276",
+          "size": 37423,
+          "builtAt": "2026-12-11T19:41:24.193Z"
         }
       }
     },
