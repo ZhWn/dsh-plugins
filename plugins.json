@@ -29,19 +29,19 @@
         "homepage": "https://github.com/bowenliang123/dsh-context"
       },
       "lock": {
-        "version": "0.94.1",
-        "baseVersion": "0.94.1",
+        "version": "0.95.0",
+        "baseVersion": "0.95.0",
         "name": "dsh-context",
-        "publishTimestamp": 1797099445,
+        "publishTimestamp": 1797180478,
         "engines": {
           "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.1"
         },
-        "resolvedAt": "2026-12-12T18:20:32.509Z",
+        "resolvedAt": "2026-12-13T17:51:43.882Z",
         "artifact": {
-          "tgz": "dsh-context-0.94.1.tgz",
-          "sha256": "c8cc420f5276f8761dbeddaf461d62c1bbf4289752ddaf2c0eb6a8c0af64e55f",
-          "size": 1623544,
-          "builtAt": "2026-12-12T18:20:32.380Z"
+          "tgz": "dsh-context-0.95.0.tgz",
+          "sha256": "324c429a33952aafeb2f1a0fe8c9628bf083c002eb4a9cf320ed200a9760878a",
+          "size": 1613555,
+          "builtAt": "2026-12-13T17:51:43.718Z"
         }
       }
     },
@@ -71,17 +71,17 @@
         "homepage": "https://github.com/Rianico/dsh-better-edit"
       },
       "lock": {
-        "version": "1.7.0",
-        "baseVersion": "1.7.0",
+        "version": "1.7.1",
+        "baseVersion": "1.7.1",
         "name": "dsh-better-edit",
-        "publishTimestamp": 1797012414,
+        "publishTimestamp": 1797180811,
         "engines": {},
-        "resolvedAt": "2026-12-11T19:41:18.699Z",
+        "resolvedAt": "2026-12-13T17:51:46.129Z",
         "artifact": {
-          "tgz": "dsh-better-edit-1.7.0.tgz",
-          "sha256": "dd52ea648f047dc83c8bdbd37d2b444872e92cc162553055cfd42e3271e77742",
-          "size": 2524190,
-          "builtAt": "2026-12-11T19:41:18.439Z"
+          "tgz": "dsh-better-edit-1.7.1.tgz",
+          "sha256": "585d5b09c606a3b6fb343fa555121acc992721a4fd353db759683ddc4320e218",
+          "size": 2539993,
+          "builtAt": "2026-12-13T17:51:45.922Z"
         }
       }
     },
@@ -201,19 +201,19 @@
         "homepage": "https://github.com/SpookySandwich/dsh-plugin-message-edit"
       },
       "lock": {
-        "version": "1.7.0",
-        "baseVersion": "1.7.0",
+        "version": "1.8.0",
+        "baseVersion": "1.8.0",
         "name": "dsh-plugin-message-edit",
-        "publishTimestamp": 1796164279,
+        "publishTimestamp": 1797139516,
         "engines": {
-          "dsh": ">=0.2.0-rc.2 <0.3.0-0 || 0.2.1-rc.2 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.2.3-alpha.1 || 0.2.3-alpha.2 || 0.2.3-alpha.3"
+          "dsh": ">=0.2.0-rc.2 <0.3.0-0 || 0.2.1-rc.2 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.2.3-alpha.1 || 0.2.3-alpha.2 || 0.2.3-alpha.3 || 0.2.3-alpha.4 || 0.3.0-rc.1"
         },
-        "resolvedAt": "2026-12-09T07:02:47.518Z",
+        "resolvedAt": "2026-12-13T17:51:48.096Z",
         "artifact": {
-          "tgz": "dsh-plugin-message-edit-1.7.0.tgz",
-          "sha256": "c4f8fefab4f31faca17b5df1c45cc91e885e61549d1094a9234824c16910a937",
-          "size": 99802,
-          "builtAt": "2026-12-09T07:02:47.518Z"
+          "tgz": "dsh-plugin-message-edit-1.8.0.tgz",
+          "sha256": "44fca87937687245c28afb4d5c4308836eda9a1e676b42e1ae072355256d73f0",
+          "size": 97422,
+          "builtAt": "2026-12-13T17:51:47.614Z"
         }
       }
     },
