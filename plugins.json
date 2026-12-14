@@ -29,19 +29,19 @@
         "homepage": "https://github.com/bowenliang123/dsh-context"
       },
       "lock": {
-        "version": "0.95.0",
-        "baseVersion": "0.95.0",
+        "version": "0.95.3",
+        "baseVersion": "0.95.3",
         "name": "dsh-context",
-        "publishTimestamp": 1797180478,
+        "publishTimestamp": 1797271027,
         "engines": {
-          "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.1"
+          "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.2"
         },
-        "resolvedAt": "2026-12-13T17:51:43.882Z",
+        "resolvedAt": "2026-12-14T19:24:50.445Z",
         "artifact": {
-          "tgz": "dsh-context-0.95.0.tgz",
-          "sha256": "324c429a33952aafeb2f1a0fe8c9628bf083c002eb4a9cf320ed200a9760878a",
-          "size": 1613555,
-          "builtAt": "2026-12-13T17:51:43.718Z"
+          "tgz": "dsh-context-0.95.3.tgz",
+          "sha256": "af9ddf248636872a8ccb3148ab8e2f38a81856515a30db34496de82095309bec",
+          "size": 1614314,
+          "builtAt": "2026-12-14T19:24:50.216Z"
         }
       }
     },
@@ -71,17 +71,17 @@
         "homepage": "https://github.com/Rianico/dsh-better-edit"
       },
       "lock": {
-        "version": "1.7.1",
-        "baseVersion": "1.7.1",
+        "version": "1.8.0",
+        "baseVersion": "1.8.0",
         "name": "dsh-better-edit",
-        "publishTimestamp": 1797180811,
+        "publishTimestamp": 1797266298,
         "engines": {},
-        "resolvedAt": "2026-12-13T17:51:46.129Z",
+        "resolvedAt": "2026-12-14T19:24:52.985Z",
         "artifact": {
-          "tgz": "dsh-better-edit-1.7.1.tgz",
-          "sha256": "585d5b09c606a3b6fb343fa555121acc992721a4fd353db759683ddc4320e218",
-          "size": 2539993,
-          "builtAt": "2026-12-13T17:51:45.922Z"
+          "tgz": "dsh-better-edit-1.8.0.tgz",
+          "sha256": "e078936e239d6976e8f2090b45fa551b05bdf9d07c94cf162b24287b6c6199c4",
+          "size": 2545940,
+          "builtAt": "2026-12-14T19:24:52.737Z"
         }
       }
     },
