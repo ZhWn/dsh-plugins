@@ -65,16 +65,16 @@
     {
       "id": "dsh-plugin-message-edit",
       "name": "dsh-plugin-message-edit",
-      "version": "1.8.0",
-      "tgz": "dsh-plugin-message-edit-1.8.0.tgz",
-      "sha256": "44fca87937687245c28afb4d5c4308836eda9a1e676b42e1ae072355256d73f0",
-      "sha256File": "dsh-plugin-message-edit-1.8.0.tgz.sha256",
-      "size": 97422,
-      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261214/dsh-plugin-message-edit-1.8.0.tgz",
-      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261214/dsh-plugin-message-edit-1.8.0.tgz.sha256",
-      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261214/dsh-plugin-message-edit-1.8.0.tgz",
-      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261214/dsh-plugin-message-edit-1.8.0.tgz",
-      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261214/dsh-plugin-message-edit-1.8.0.tgz"
+      "version": "1.8.1",
+      "tgz": "dsh-plugin-message-edit-1.8.1.tgz",
+      "sha256": "5eb335750760464b78e36383af5193946181d8a175de8aa35406a50fe1f76378",
+      "sha256File": "dsh-plugin-message-edit-1.8.1.tgz.sha256",
+      "size": 97313,
+      "downloadUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261216/dsh-plugin-message-edit-1.8.1.tgz",
+      "checksumUrl": "https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261216/dsh-plugin-message-edit-1.8.1.tgz.sha256",
+      "install": "dsh plugin --profile <profile> add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261216/dsh-plugin-message-edit-1.8.1.tgz",
+      "installWeb": "dsh plugin --profile web add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261216/dsh-plugin-message-edit-1.8.1.tgz",
+      "installDesktop": "dsh plugin --profile desktop add https://github.com/ZhWn/dsh-plugins/releases/download/bundles-20261216/dsh-plugin-message-edit-1.8.1.tgz"
     },
     {
       "id": "dsh-hashline-edittool",

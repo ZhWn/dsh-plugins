@@ -201,19 +201,17 @@
         "homepage": "https://github.com/SpookySandwich/dsh-plugin-message-edit"
       },
       "lock": {
-        "version": "1.8.0",
-        "baseVersion": "1.8.0",
+        "version": "1.8.1",
+        "baseVersion": "1.8.1",
         "name": "dsh-plugin-message-edit",
-        "publishTimestamp": 1797139516,
-        "engines": {
-          "dsh": ">=0.2.0-rc.2 <0.3.0-0 || 0.2.1-rc.2 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || 0.2.3-alpha.1 || 0.2.3-alpha.2 || 0.2.3-alpha.3 || 0.2.3-alpha.4 || 0.3.0-rc.1"
-        },
-        "resolvedAt": "2026-12-13T17:51:48.096Z",
+        "publishTimestamp": 1797314914,
+        "engines": {},
+        "resolvedAt": "2026-12-15T23:13:37.379Z",
         "artifact": {
-          "tgz": "dsh-plugin-message-edit-1.8.0.tgz",
-          "sha256": "44fca87937687245c28afb4d5c4308836eda9a1e676b42e1ae072355256d73f0",
-          "size": 97422,
-          "builtAt": "2026-12-13T17:51:47.614Z"
+          "tgz": "dsh-plugin-message-edit-1.8.1.tgz",
+          "sha256": "5eb335750760464b78e36383af5193946181d8a175de8aa35406a50fe1f76378",
+          "size": 97313,
+          "builtAt": "2026-12-15T23:13:37.313Z"
         }
       }
     },
