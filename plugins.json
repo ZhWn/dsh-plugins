@@ -29,19 +29,19 @@
         "homepage": "https://github.com/bowenliang123/dsh-context"
       },
       "lock": {
-        "version": "0.95.3",
-        "baseVersion": "0.95.3",
+        "version": "0.96.0",
+        "baseVersion": "0.96.0",
         "name": "dsh-context",
-        "publishTimestamp": 1797271027,
+        "publishTimestamp": 1797411923,
         "engines": {
           "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.2"
         },
-        "resolvedAt": "2026-12-14T19:24:50.445Z",
+        "resolvedAt": "2026-12-16T14:28:07.453Z",
         "artifact": {
-          "tgz": "dsh-context-0.95.3.tgz",
-          "sha256": "af9ddf248636872a8ccb3148ab8e2f38a81856515a30db34496de82095309bec",
-          "size": 1614314,
-          "builtAt": "2026-12-14T19:24:50.216Z"
+          "tgz": "dsh-context-0.96.0.tgz",
+          "sha256": "33e6d3a96b74190aca5a39e34ebb41ba7da62eef3cbf60acc11036744ad1f30c",
+          "size": 1616188,
+          "builtAt": "2026-12-16T14:28:07.270Z"
         }
       }
     },
@@ -113,21 +113,21 @@
         "homepage": "https://github.com/YuhuaJiang2002/HarnessMM"
       },
       "lock": {
-        "version": "0.1.1-dev.20261211.6467fb9e",
+        "version": "0.1.1-dev.20261216.e6d4f524",
         "baseVersion": "0.1.1",
         "ref": "main",
-        "commit": "6467fb9e3c71521d037a9b8384528a81971c43ff",
+        "commit": "e6d4f524c9ee7798d450cdf931c82b313cdee522",
         "name": "dsh-harnessmm",
-        "publishTimestamp": 1797018079,
+        "publishTimestamp": 1797431288,
         "engines": {
           "dsh": ">=0.2.1-rc.5 <0.3.0"
         },
-        "resolvedAt": "2026-12-11T19:41:24.248Z",
+        "resolvedAt": "2026-12-16T14:28:10.791Z",
         "artifact": {
-          "tgz": "dsh-harnessmm-0.1.1-dev.20261211.6467fb9e.tgz",
-          "sha256": "1e28a5a71c279c35a43cfa557df954d70764ec9f810fc6e72665b1fb1d2d8276",
-          "size": 37423,
-          "builtAt": "2026-12-11T19:41:24.193Z"
+          "tgz": "dsh-harnessmm-0.1.1-dev.20261216.e6d4f524.tgz",
+          "sha256": "3481c4e63a5a70a068b7d454f6649cf4fbec7e50035762bf4db333404b5ec31e",
+          "size": 37429,
+          "builtAt": "2026-12-16T14:28:10.728Z"
         }
       }
     },
