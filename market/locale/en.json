@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Offline Market",
+    "description": "An independent Plugins page tab backed only by this repository's GitHub Releases, with verified offline tarballs."
+  }
+}

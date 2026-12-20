@@ -1,0 +1,59 @@
+{
+  "plugins": [
+    {
+      "id": "dsh-context",
+      "source": { "type": "npm", "name": "dsh-context", "version": "0.92.0" },
+      "catalog": {
+        "title": { "en": "dsh-context", "zh": "dsh-context 上下文管理" },
+        "description": { "en": "Context management and automatic compaction for DeepSeek Harness.", "zh": "DeepSeek Harness 的上下文管理与自动压缩插件。" },
+        "category": "tools",
+        "keywords": ["dsh", "dsh-plugin", "context"],
+        "homepage": "https://github.com/bowenliang123/dsh-context"
+      }
+    },
+    {
+      "id": "dsh-better-edit",
+      "source": { "type": "npm", "name": "dsh-better-edit", "version": "1.6.0" },
+      "catalog": {
+        "title": { "en": "dsh-better-edit" },
+        "description": { "en": "Hashline-anchored, safer edit tool for DeepSeek Harness." },
+        "category": "tools",
+        "keywords": ["dsh", "dsh-plugin", "edit"],
+        "homepage": "https://github.com/Rianico/dsh-better-edit"
+      }
+    },
+    {
+      "id": "dsh-prompt-rewriter",
+      "source": { "type": "npm", "name": "dsh-prompt-rewriter", "version": "1.11.0" },
+      "catalog": {
+        "title": { "en": "Prompt Rewriter" },
+        "description": { "en": "Rewrite a prompt beside the composer without sending it." },
+        "category": "tools",
+        "keywords": ["dsh", "dsh-plugin", "prompt"],
+        "homepage": "https://github.com/huaguoxingkong/dsh-prompt-rewriter"
+      }
+    },
+    {
+      "id": "dsh-plugin-message-edit",
+      "source": { "type": "npm", "name": "dsh-plugin-message-edit", "version": "1.7.0" },
+      "catalog": {
+        "title": { "en": "Message Edit" },
+        "description": { "en": "Edit a past prompt to rewind, branch and compare conversation versions." },
+        "category": "tools",
+        "keywords": ["dsh", "dsh-plugin", "conversation"],
+        "homepage": "https://github.com/SpookySandwich/dsh-plugin-message-edit"
+      }
+    },
+    {
+      "id": "dsh-hashline-edittool",
+      "source": { "type": "npm", "name": "dsh-hashline-edittool", "version": "0.11.7" },
+      "catalog": {
+        "title": { "en": "Hashline Edit Tool" },
+        "description": { "en": "Hash-anchored editing and diagnostics with matching web cards." },
+        "category": "tools",
+        "keywords": ["dsh", "dsh-plugin", "edit", "ast"],
+        "homepage": "https://github.com/hyperion2144/dsh-hashline-edittool"
+      }
+    }
+  ]
+}

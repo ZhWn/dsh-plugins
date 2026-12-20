@@ -1,0 +1,6 @@
+# Independent market: one row owns the Host routes and the Web tab. It does
+# not use pluginMarket, the official custom-index settings, or plugin_market.
+- insert:
+    - id: offline-market
+      name: dsh-offline-market
+      disabled: !!js "!ctx.get('profileContext')"

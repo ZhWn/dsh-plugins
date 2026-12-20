@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "离线市场",
+    "description": "独立于官方自定义插件索引的 Plugins 页标签，只从本仓库 GitHub Release 读取列表并安装经过验证的离线 tarball。"
+  }
+}

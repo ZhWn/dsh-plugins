@@ -1,0 +1,219 @@
+name: Build offline market
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'packages/**'
+      - 'market/**'
+      - 'catalog/**'
+      - 'scripts/**'
+      - 'vendor/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/market-release.yml'
+  schedule:
+    # Daily 20:17 UTC (04:17 Asia/Shanghai). Off the top of the hour and off
+    # UTC midnight, where GitHub's scheduler is known to be congested.
+    - cron: '17 20 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-market-publish
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Check whether a scheduled build is needed
+        id: check
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check-release-needed.mjs
+
+  prepare:
+    needs: preflight
+    if: needs.preflight.outputs.needed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      build: ${{ steps.plan.outputs.ids }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      # A target is rebuilt only when its source version or catalog entry
+      # changed. A dependency publishing a new patch release must not rebuild a
+      # package whose published archive is already the one its version means.
+      - name: Decide which targets to build
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CATALOG_FILE: catalog/plugins.json
+        run: |
+          set -euo pipefail
+          mkdir -p dist/previous
+          # `fetch-previous-release.mjs` treats a 404 from /releases/latest as a
+          # first publication and writes nothing, so a missing index simply
+          # means "build everything". Any other failure aborts the run.
+          node scripts/fetch-previous-release.mjs
+          if [ -f dist/previous/market-index.json ]; then
+            export PREVIOUS_INDEX_FILE="dist/previous/market-index.json"
+          fi
+          if [ -f dist/previous/market-report.json ]; then
+            export PREVIOUS_REPORT_FILE="dist/previous/market-report.json"
+          fi
+          node scripts/lib/build-plan.mjs
+      - name: Choose the release tag
+        id: tag
+        run: echo "tag=market-${{ github.run_number }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+      - name: Create empty draft release
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag >/dev/null 2>&1 || true
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --latest=false --title "Offline Market $TAG" --notes "Verified offline tarballs and the independent dsh-offline-market bundle. See market-report.json for per-target results."
+
+  market:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run package:market
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+      - name: Stage market tgz directly in the draft Release
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: node scripts/stage-market-release.mjs
+
+  targets:
+    needs: prepare
+    # Every platform is built on this one runner. npm's `--os`/`--cpu`/`--libc`
+    # flags select the right platform-specific optional dependencies, so a Linux
+    # runner produces the Linux and Windows archives without a runner each.
+    # macOS is not published: its archives are disabled until the market serves
+    # them, which is why the platform list stops at linux-x64 and win32-x64.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66dd0 # v4.1.0
+        with:
+          version: 12.24.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Package targets (continue after individual failures)
+        id: package
+        env:
+          # Only the targets whose source or catalog entry changed.
+          TARGET_IDS: ${{ needs.prepare.outputs.build }}
+          # Linux is built for glibc only, so no musl archive is produced.
+          BUILD_PLATFORMS: linux/x64/glibc,win32/x64
+        run: node scripts/package-targets.mjs
+      - name: Stage this platform's files directly in the draft Release
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: node scripts/stage-targets-release.mjs
+
+  release:
+    needs: [prepare, market, targets]
+    if: always() && needs.prepare.result == 'success' && needs.market.result == 'success' && needs.targets.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Download only the small fragment metadata
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          mkdir -p dist/fragments
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist/fragments --pattern 'market-fragment.json'
+          # An all-targets failure uploads no targets-fragment-*.json. Enumerate the
+          # draft's assets first: absent is fine, but a download that fails is not.
+          target_fragments=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -E '^targets-fragment-.*\.json$' || true)
+          for name in $target_fragments; do
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist/fragments --pattern "$name"
+          done
+          echo "target fragments downloaded: $(echo "$target_fragments" | grep -c . || true)"
+      - name: Read previous published index (if any)
+        run: node scripts/fetch-previous-release.mjs
+      - name: Merge successful targets and validate retained assets
+        env:
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+          VERIFY_HISTORICAL: '1'
+          ASSEMBLE_REMOTE: '1'
+        run: node scripts/assemble-release.mjs
+      - name: Write annotations and job summary
+        id: plan
+        run: |
+          node scripts/report-summary.mjs
+          node -e "const p=require('./dist/publish-plan/plan.json'); console.log('should-publish='+p.shouldPublish); console.log('tag='+p.release)" >> "$GITHUB_OUTPUT"
+      - name: Finalize draft release (prune, upload metadata, verify digests)
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: node scripts/finalize-draft-release.mjs "$TAG" dist/release
+      - name: Publish as the latest stable release
+        if: steps.plan.outputs.should-publish == 'true'
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+      - name: Clean up expired market releases
+        env:
+          CURRENT_RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+          CLEANUP_KEEP_RECENT: '5'
+          CLEANUP_MIN_AGE_DAYS: '30'
+        run: node scripts/cleanup-releases.mjs
+
+  abort:
+    needs: [prepare, market, targets, release]
+    if: always() && needs.prepare.result == 'success' && needs.release.result != 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Delete abandoned draft release
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null || true)
+          if [ "$draft" = "true" ]; then gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true; fi

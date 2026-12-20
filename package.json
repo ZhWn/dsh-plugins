@@ -1,0 +1,23 @@
+{
+  "name": "dsh-plugins-offline-market",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An independent, release-backed plugin market for DeepSeek Harness.",
+  "license": "MIT",
+  "scripts": {
+    "package:targets": "node scripts/package-targets.mjs",
+    "assemble:release": "node scripts/assemble-release.mjs",
+    "cleanup:releases": "node scripts/cleanup-releases.mjs",
+    "build": "node scripts/build-market.mjs",
+    "package:market": "node scripts/build-market.mjs --pack",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.3.0-rc.4",
+    "esbuild": "^0.25.0",
+    "lightningcss": "^1.33.0",
+    "playwright-core": "^1.66.1",
+    "zod": "^4.6.6"
+  }
+}
