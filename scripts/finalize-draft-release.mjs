@@ -32,9 +32,18 @@ async function api(path, options = {}) {
 }
 
 async function getRelease() {
-  const response = await api(`/releases/tags/${encodeURIComponent(tag)}`)
-  if (!response.ok) throw new Error(`Cannot read draft release ${tag}: HTTP ${response.status}`)
-  return response.json()
+  // GET /releases/tags/{tag} only sees published releases and returns 404 for a
+  // draft. List releases (which includes drafts for a token with write access)
+  // and find the tag there instead.
+  for (let page = 1; ; page += 1) {
+    const response = await api(`/releases?per_page=100&page=${page}`)
+    if (!response.ok) throw new Error(`Cannot list releases to find draft ${tag}: HTTP ${response.status}`)
+    const releases = await response.json()
+    const found = releases.find(release => release.tag_name === tag)
+    if (found !== undefined) return found
+    if (releases.length < 100) break
+  }
+  throw new Error(`Cannot find draft release ${tag}`)
 }
 
 const plan = JSON.parse(await readFile('dist/publish-plan/plan.json', 'utf8'))

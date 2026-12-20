@@ -96,6 +96,9 @@ test('release scripts bound their GitHub requests and reuse the prepared tag', a
   const workflow = await read('.github/workflows/market-release.yml')
   assert.doesNotMatch(workflow, /RELEASE_TAG: market-\$\{\{ github\.run_number \}\}/u)
   assert.match(workflow, /RELEASE_TAG: \$\{\{ needs\.prepare\.outputs\.tag \}\}/u)
+  const finalize = await read('scripts/finalize-draft-release.mjs')
+  assert.match(finalize, /\/releases\?per_page=100&page=\$\{page\}/u)
+  assert.doesNotMatch(finalize, /\/releases\/tags\/\$\{/u)
 })
 
 test('staging verifies every uploaded detail digest', async () => {
