@@ -27,6 +27,10 @@ export const RELEASE_SIDECARS = {
   report: 'market-report.json',
 } as const
 
+/** Current sidecar format. The first published release used the legacy `github-` prefix. */
+export const RELEASE_ARTIFACTS_FORMAT = 'offline-market/1'
+export const LEGACY_RELEASE_ARTIFACTS_FORMAT = 'github-offline-market/1'
+
 export interface ReleaseVariant {
   readonly os: string
   readonly cpu: string
@@ -51,7 +55,7 @@ export interface ReleaseArtifact {
 }
 
 export interface ReleaseArtifacts {
-  readonly format: 'github-offline-market/1'
+  readonly format: typeof RELEASE_ARTIFACTS_FORMAT
   readonly release: string
   readonly artifacts: readonly ReleaseArtifact[]
 }
@@ -69,7 +73,7 @@ export function releaseAssetUrl(indexUrl: string, release: string, file: string)
 export function parseReleaseArtifacts(value: unknown): ReleaseArtifacts {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) throw new Error('market-artifacts.json is not an object')
   const raw = value as Record<string, unknown>
-  if (raw.format !== 'github-offline-market/1' || typeof raw.release !== 'string' || !Array.isArray(raw.artifacts)) {
+  if ((raw.format !== RELEASE_ARTIFACTS_FORMAT && raw.format !== LEGACY_RELEASE_ARTIFACTS_FORMAT) || typeof raw.release !== 'string' || !Array.isArray(raw.artifacts)) {
     throw new Error('market-artifacts.json has an unsupported format')
   }
   if (!RELEASE_NAME.test(raw.release)) throw new Error('market-artifacts.json has an invalid release tag')
@@ -106,5 +110,5 @@ export function parseReleaseArtifacts(value: unknown): ReleaseArtifacts {
     }
     artifacts.push({ name: record.name, version: record.version, variants, ...(detail === undefined ? {} : { detail: detail as { release: string; file: string; size: number; sha256?: string } }) })
   }
-  return { format: 'github-offline-market/1', release: raw.release, artifacts }
+  return { format: RELEASE_ARTIFACTS_FORMAT, release: raw.release, artifacts }
 }

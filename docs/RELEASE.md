@@ -111,7 +111,7 @@ gzip 头的 OS 字节固定为 3（Unix）。默认值取自构建机的 `proces
 
 ```json
 {
-  "format": "github-offline-market/1",
+  "format": "offline-market/1",
   "release": "market-123-1",
   "artifacts": [
     {
@@ -131,13 +131,15 @@ gzip 头的 OS 字节固定为 3（Unix）。默认值取自构建机的 `proces
 }
 ```
 
+`format` 现为 `offline-market/1`。首次发布 `market-3-1` 用的 `github-offline-market/1` 只在读取旧 Release 时兼容，新写出的附属文件使用新值。
+
 `os`/`cpu` 支持精确匹配或 `any`。Host 只读取与当前 `process.platform` / `process.arch` 匹配的变体，并用该变体自己的 `release`/`file` 拼出对应 Release 的下载地址；未更新的插件会指向旧 Release。
 
 `libc` 可选，只在 C 库能区分两个同 `os`/`cpu` 的归档时出现。Linux 上 Host 按自身运行库（Node 报告了 glibc 版本即为 `glibc`，否则为 `musl`）过滤：标了 `libc` 但与本机不符的变体不会被选中，因为它含本机无法加载的原生二进制；非 Linux 平台不做该区分，没有 `libc` 的旧变体在任何平台都仍然可用。
 
 ### market-report.json
 
-`format: "github-offline-market-report/1"`；字段为 `release`、`generatedAt`、`selfPublished`、`targets[]`、`removed[]`、`shouldPublish`。每个 target 的 `status` 为 `success` / `unchanged` / `failed`；失败时带 `failures` 和 `retainedVersion`，部分平台失败带 `partialFailures`。
+`format: "offline-market-report/1"`；字段为 `release`、`generatedAt`、`selfPublished`、`targets[]`、`removed[]`、`shouldPublish`。每个 target 的 `status` 为 `success` / `unchanged` / `failed`；失败时带 `failures` 和 `retainedVersion`，部分平台失败带 `partialFailures`。
 
 ## 清理与保留
 

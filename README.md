@@ -19,7 +19,7 @@
 ## 数据流
 
 - `market-index.json`：官方 format 1 索引，字段与官方解析器一致，不添加私有字段。插件的可选 `icon` 取自包 manifest 的 `icon` 字段，以内联 base64 data URL 写入（≤32 KiB）；未声明则不带 `icon`。
-- `market-artifacts.json`：独立附属文件，`format: "github-offline-market/1"`。逐包逐版本列出各 `os`/`cpu`/`libc` 变体的 `release`、`file`、`size`、`sha256`，以及详情资产的位置。
+- `market-artifacts.json`：独立附属文件，`format: "offline-market/1"`。逐包逐版本列出各 `os`/`cpu`/`libc` 变体的 `release`、`file`、`size`、`sha256`，以及详情资产的位置。
 - 详情 JSON：`<name>-<version>.json`，由 Host 从 `detail.release` 对应的 Release 读取，不抓取 npm 或 Git。
 - `market-report.json`：每个目标的本次结果、失败原因、保留版本和是否发布。
 - `SHA256SUMS`：本次 Release 新增资产的校验和清单。

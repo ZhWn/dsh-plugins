@@ -35,7 +35,7 @@ async function putFragment(root, target, version, payload, options = {}) {
   await writeFile(join(dir, 'artifacts', file), bytes)
   await writeFile(join(dir, 'details', detailFile), detailBytes)
   await writeFile(join(dir, 'fragment.json'), JSON.stringify({
-    format: 'github-offline-market-build/1',
+    format: 'offline-market-build/1',
     os: 'win32',
     cpu: 'x64',
     ...(options.platforms === undefined ? {} : { platforms: options.platforms }),
@@ -108,12 +108,16 @@ test('assemble-release only writes changed assets; unchanged plugins keep their 
     assert.equal(firstIndex.plugins.find(plugin => plugin.name === 'dsh-context').versions[0].engines.dsh, '>=0.3.0-rc.1 <0.4.0')
     assert.equal(firstIndex.metadata.categories.tools.title.zh, '工具')
     await makePrevious(root)
+    const legacyPrevious = JSON.parse(await readFile(join(root, 'dist', 'previous', 'market-artifacts.json'), 'utf8'))
+    legacyPrevious.format = 'github-offline-market/1'
+    await writeFile(join(root, 'dist', 'previous', 'market-artifacts.json'), JSON.stringify(legacyPrevious))
 
     const unchanged = await runAssemble(root, 'market-2-1')
     assert.equal(unchanged.shouldPublish, false)
     assert.deepEqual(unchanged.publishedFiles, [])
     assert.deepEqual((await readdir(join(root, 'dist', 'release'))).sort(), ['SHA256SUMS', 'market-artifacts.json', 'market-index.json', 'market-report.json'])
     const side = JSON.parse(await readFile(join(root, 'dist', 'release', 'market-artifacts.json'), 'utf8'))
+    assert.equal(side.format, 'offline-market/1')
     assert.ok(side.artifacts.every(item => item.variants.every(variant => variant.release === 'market-1-1')))
     assert.ok(side.artifacts.every(item => item.detail.release === 'market-1-1'))
 

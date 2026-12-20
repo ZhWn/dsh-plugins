@@ -35,10 +35,10 @@ async function jsonIfExists(path, fallback) {
 
 const previous = {
   index: await jsonIfExists(join(ROOT, 'dist', 'previous', 'market-index.json'), { format: 1, title: { en: 'Offline Market', zh: '离线市场' }, metadata: { categories: {}, labels: {}, sortKeys: {} }, plugins: [] }),
-  side: await jsonIfExists(join(ROOT, 'dist', 'previous', 'market-artifacts.json'), { format: 'github-offline-market/1', release: 'none', artifacts: [] }),
+  side: await jsonIfExists(join(ROOT, 'dist', 'previous', 'market-artifacts.json'), { format: 'offline-market/1', release: 'none', artifacts: [] }),
 }
 if (previous.index.format !== 1 || !Array.isArray(previous.index.plugins)) throw new Error('Previous market-index.json is not format 1')
-if (previous.side.format !== 'github-offline-market/1' || !Array.isArray(previous.side.artifacts)) throw new Error('Previous artifact sidecar has an unsupported format')
+if ((previous.side.format !== 'offline-market/1' && previous.side.format !== 'github-offline-market/1') || !Array.isArray(previous.side.artifacts)) throw new Error('Previous artifact sidecar has an unsupported format')
 
 const fragmentRoot = join(ROOT, 'dist', 'fragments')
 const fragments = []
@@ -536,9 +536,9 @@ if (process.env.VERIFY_HISTORICAL === '1') {
   }
 }
 
-const sidecar = { format: 'github-offline-market/1', release: RELEASE_TAG, artifacts: finalArtifacts }
+const sidecar = { format: 'offline-market/1', release: RELEASE_TAG, artifacts: finalArtifacts }
 const report = {
-  format: 'github-offline-market-report/1',
+  format: 'offline-market-report/1',
   release: RELEASE_TAG,
   generatedAt: new Date().toISOString(),
   selfPublished,

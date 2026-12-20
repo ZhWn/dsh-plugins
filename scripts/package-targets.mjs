@@ -347,7 +347,7 @@ const platform = [...new Set(built.filter(item => item.variant.os !== 'any').map
 // assembler keeps their previous release entry instead of failing them.
 const skipped = catalog.plugins.filter(target => !selected.includes(target)).map(target => target.id)
 await writeFile(join(outputDir, 'fragment.json'), JSON.stringify({
-  format: 'github-offline-market-build/1', os: OS, cpu: CPU, results,
+  format: 'offline-market-build/1', os: OS, cpu: CPU, results,
   portable, platform, skipped,
   // The platforms this run actually built, so a reader does not have to infer
   // them from the host that happened to run the build.
