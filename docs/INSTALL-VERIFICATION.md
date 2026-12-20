@@ -24,7 +24,7 @@
 3. **部分**：本地模拟 Release 下验证了更新（0.92.0 → 0.92.1）、安装失败回滚和市场自身更新（0.1.0 → 0.1.1）；插件重载/更新后旧路由、监听器、标签是否重复未实测。
 4. **未验证**：只在 DSH 0.3.0-rc.2 上验证。
 5. **已验证**：与官方自定义索引同时启用时「已安装」「发现」「离线市场」三个 tab 共存，设置和标签互不覆盖；单独启用时没有 `plugin_market` 工具。
-6. **未验证**：未跑真实 GitHub Release 往返，也未在草稿转正后从 `releases/latest/download/market-index.json` 安装。
+6. **部分**：GitHub Actions 已实跑成功并发布 `market-3-1`，`releases/latest/download/market-index.json` 可下载并解析；尚未用该 URL 的索引在 DSH profile 中再安装一次。
 
 ### 最新一轮复测（2026-12-20）
 
@@ -44,6 +44,15 @@
 - `ASSEMBLE_REMOTE=1` 的 `node scripts/assemble-release.mjs` exit 0：5 个目标 success、shouldPublish true；本地 assemble 后 17 个产物通过 `sha256sum -c SHA256SUMS`，`market-index.json` 通过官方 `parseMarketIndex`（6 个插件、3 个 icon）。`check-release-needed.mjs` 的 push 路径与 `report-summary.mjs` 也正常。
 - 已知跨环境差异（非失败）：WSL 产物与此前 Windows 本地产物的 `.tgz` 不是逐字节一致。`dsh-hashline-edittool` 的两个归档各有 38/39 个文件的 mode 不同（Linux 沿用 npm tar 的 mode，Windows 的 magic fallback 给 `.node` 设了 755）；CSS module 的 class hash 也取决于 lightningcss 的绝对 filename。同一环境重复构建一致，且这不影响 Ubuntu runner 的正确性。
 
+### GitHub Actions 实跑（2026-12-20）
+
+创建远程仓库 `ZhWn/dsh-plugins` 并 push 后触发 `Build offline market`：
+
+- run `50620962781` 失败：`targets` 的 setup job 找不到 `pnpm/action-setup` 的 commit（pin 少了一个字符），改为 v4.1.0 的正确 commit `a7487c7e…ddda`（`69d9885`）。
+- run `50621178263` 失败：`finalize-draft-release.mjs` 用 `GET /releases/tags/{tag}` 读草稿得到 HTTP 404；改为 `GET /releases?per_page=100` 列表查找草稿（`57feef0`），并加静态回归测试。
+- run `50621622259`：`preflight`、`prepare`、`market`、`targets`、`release` 全部 success（`abort` skipped），发布非草稿的 latest Release `market-3-1`（17 个资产）。
+- `https://github.com/ZhWn/dsh-plugins/releases/latest/download/market-index.json` 下载 9,376 字节，sha256 `f9b6a80e...`，官方 `parseMarketIndex` 通过（6 个插件、3 个 icon）。
+
 ### 其他已验证结论
 
 - 详情页可渲染 Release 详情 JSON 的中文 README 与 8 种语言切换；详情只读 Release，不读 npm/Git；分类过滤显示中文「工具」。
@@ -55,14 +64,13 @@
 
 ## 尚未验证（不得视为通过）
 
-- 真实 GitHub Release 往返：工作流实际运行、草稿 Release 的 `digest` 元数据校验、`releases/latest/download/market-index.json` 重定向与缓存。均在本地 HTTP 服务器模拟（127.0.0.1）。
 - `0.3.0-rc.1`、`0.3.0-rc.4`、0.3 正式/补丁版：只在 0.3.0-rc.2 上验证。
-- GitHub 托管的 `ubuntu-latest`：尚未在 GitHub Actions 中实跑（WSL2 Ubuntu 24.04 的本地构建流程已验证，见上）；WSL 的 Node 报 glibc 2.39（`hostLibc()` 的 glibc 分支）；真实 musl 主机未测。macOS 归档已禁用；`linux/arm64` 与 `win32/arm64` 不发布。
+- 真实 musl 主机未测（WSL 的 Node 报 glibc 2.39，`hostLibc()` 的 glibc 分支）；macOS 归档已禁用；`linux/arm64` 与 `win32/arm64` 不发布。
 - 空 pnpm store + 不可达 registry 的完整页面验证（只有包级 pnpm 检查）。
 - 从市场页安装含平台文件的目标（`dsh-hashline-edittool`）。
 - 安装过程无 registry 请求的抓包确认。
 - 插件重载或更新后旧路由、监听器、标签是否释放或重复。
-- 草稿 Release 验证后从正式 `releases/latest/download/market-index.json` 再安装一次。
+- 用真实 `releases/latest/download/market-index.json` 的索引在 DSH profile 中走一次安装。
 
 ## 仓库内测试覆盖
 
