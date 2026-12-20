@@ -52,6 +52,7 @@
 - run `50621178263` 失败：`finalize-draft-release.mjs` 用 `GET /releases/tags/{tag}` 读草稿得到 HTTP 404；改为 `GET /releases?per_page=100` 列表查找草稿（`57feef0`），并加静态回归测试。
 - run `50621622259`：`preflight`、`prepare`、`market`、`targets`、`release` 全部 success（`abort` skipped），发布非草稿的 latest Release `market-3-1`（17 个资产）。
 - `https://github.com/ZhWn/dsh-plugins/releases/latest/download/market-index.json` 下载 9,376 字节，sha256 `f9b6a80e...`，官方 `parseMarketIndex` 通过（6 个插件、3 个 icon）。
+- 升级到 Node 24 版 action（`actions/checkout` v7.0.1、`actions/setup-node` v7.2.0、`pnpm/action-setup` v6.1.1，`d65c9ed`）后的 run `50622340003` 全绿，日志中不再出现 `Node.js 20 is deprecated`；该次 `shouldPublish=false`，无新 Release，latest 仍为 `market-3-1`。
 
 ### 其他已验证结论
 
