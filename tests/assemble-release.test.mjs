@@ -108,9 +108,6 @@ test('assemble-release only writes changed assets; unchanged plugins keep their 
     assert.equal(firstIndex.plugins.find(plugin => plugin.name === 'dsh-context').versions[0].engines.dsh, '>=0.3.0-rc.1 <0.4.0')
     assert.equal(firstIndex.metadata.categories.tools.title.zh, '工具')
     await makePrevious(root)
-    const legacyPrevious = JSON.parse(await readFile(join(root, 'dist', 'previous', 'market-artifacts.json'), 'utf8'))
-    legacyPrevious.format = 'github-offline-market/1'
-    await writeFile(join(root, 'dist', 'previous', 'market-artifacts.json'), JSON.stringify(legacyPrevious))
 
     const unchanged = await runAssemble(root, 'market-2-1')
     assert.equal(unchanged.shouldPublish, false)

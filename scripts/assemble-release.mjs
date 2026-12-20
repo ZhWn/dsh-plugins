@@ -38,7 +38,7 @@ const previous = {
   side: await jsonIfExists(join(ROOT, 'dist', 'previous', 'market-artifacts.json'), { format: 'offline-market/1', release: 'none', artifacts: [] }),
 }
 if (previous.index.format !== 1 || !Array.isArray(previous.index.plugins)) throw new Error('Previous market-index.json is not format 1')
-if ((previous.side.format !== 'offline-market/1' && previous.side.format !== 'github-offline-market/1') || !Array.isArray(previous.side.artifacts)) throw new Error('Previous artifact sidecar has an unsupported format')
+if (previous.side.format !== 'offline-market/1' || !Array.isArray(previous.side.artifacts)) throw new Error('Previous artifact sidecar has an unsupported format')
 
 const fragmentRoot = join(ROOT, 'dist', 'fragments')
 const fragments = []

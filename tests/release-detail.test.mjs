@@ -62,9 +62,8 @@ test('a release asset address keeps the repository and pins the named tag', () =
 test('the sidecar refuses a nested tag or file name that leaves its path segment', () => {
   assert.equal(parseReleaseArtifacts(sidecar()).artifacts[0].variants[0].file, 'dsh-context-0.92.0-win32-x64-abc.tgz')
   assert.equal(parseReleaseArtifacts(sidecar()).format, 'offline-market/1')
-  // market-3-1 published the earlier github- prefixed id; keep reading it.
-  assert.equal(parseReleaseArtifacts({ ...sidecar(), format: 'github-offline-market/1' }).format, 'offline-market/1')
   const refused = [
+    ['legacy artifact format', { ...sidecar(), format: 'github-offline-market/1' }],
     ['variant release', sidecar({ variant: { release: '../bad' } })],
     ['variant file with a separator', sidecar({ variant: { file: 'x/y.tgz' } })],
     ['variant file traversal', sidecar({ variant: { file: '..' } })],
