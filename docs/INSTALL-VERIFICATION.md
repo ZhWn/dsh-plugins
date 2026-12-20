@@ -50,9 +50,10 @@
 
 - run `50620962781` 失败：`targets` 的 setup job 找不到 `pnpm/action-setup` 的 commit（pin 少了一个字符），改为 v4.1.0 的正确 commit `a7487c7e…ddda`（`69d9885`）。
 - run `50621178263` 失败：`finalize-draft-release.mjs` 用 `GET /releases/tags/{tag}` 读草稿得到 HTTP 404；改为 `GET /releases?per_page=100` 列表查找草稿（`57feef0`），并加静态回归测试。
-- run `50621622259`：`preflight`、`prepare`、`market`、`targets`、`release` 全部 success（`abort` skipped），发布非草稿的 latest Release `market-3-1`（17 个资产）。
-- `https://github.com/ZhWn/dsh-plugins/releases/latest/download/market-index.json` 下载 9,376 字节，sha256 `f9b6a80e...`，官方 `parseMarketIndex` 通过（6 个插件、3 个 icon）。
-- 升级到 Node 24 版 action（`actions/checkout` v7.0.1、`actions/setup-node` v7.2.0、`pnpm/action-setup` v6.1.1，`d65c9ed`）后的 run `50622340003` 全绿，日志中不再出现 `Node.js 20 is deprecated`；该次 `shouldPublish=false`，无新 Release，latest 仍为 `market-3-1`。
+- run `50621622259`：`preflight`、`prepare`、`market`、`targets`、`release` 全部 success（`abort` skipped），发布非草稿的 Release `market-3-1`（17 个资产）。
+- 该版 `https://github.com/ZhWn/dsh-plugins/releases/latest/download/market-index.json` 下载 9,376 字节，sha256 `f9b6a80e...`，官方 `parseMarketIndex` 通过（6 个插件、3 个 icon）。
+- 升级到 Node 24 版 action（`actions/checkout` v7.0.1、`actions/setup-node` v7.2.0、`pnpm/action-setup` v6.1.1，`d65c9ed`）后的 run `50622340003` 全绿，日志中不再出现 `Node.js 20 is deprecated`；该次 `shouldPublish=false`，无新 Release。
+- sidecar 格式改名（`offline-market/1`、`offline-market-report/1`、`offline-market-build/1`，`c855e61`）后的 run `50623280197` 全绿，发布 `market-5-1`（6 个资产，增量为市场本体和元数据）。`market-artifacts.json` 的 `format` 为 `offline-market/1`；旧 `market-3-1` 的 `github-offline-market/1` 仍可读。当前 latest `market-index.json` 9,376 字节，sha256 `99aa9d07...`，官方 parser 通过（6 个插件、3 个 icon）。
 
 ### 其他已验证结论
 
