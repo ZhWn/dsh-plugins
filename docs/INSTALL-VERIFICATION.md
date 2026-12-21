@@ -54,7 +54,8 @@
 - 该版 `https://github.com/ZhWn/dsh-plugins/releases/latest/download/market-index.json` 下载 9,376 字节，sha256 `f9b6a80e...`，官方 `parseMarketIndex` 通过（6 个插件、3 个 icon）。
 - 升级到 Node 24 版 action（`actions/checkout` v7.0.1、`actions/setup-node` v7.2.0、`pnpm/action-setup` v6.1.1，`d65c9ed`）后的 run `50622340003` 全绿，日志中不再出现 `Node.js 20 is deprecated`；该次 `shouldPublish=false`，无新 Release。
 - sidecar 格式改名（`offline-market/1`、`offline-market-report/1`、`offline-market-build/1`，`c855e61`）后的 run `50623280197` 全绿，发布 `market-5-1`（6 个资产，增量为市场本体和元数据）。`market-artifacts.json` 的 `format` 为 `offline-market/1`，不兼容旧值。该版 latest `market-index.json` 9,376 字节，sha256 `99aa9d07...`，官方 parser 通过（6 个插件、3 个 icon）。
-- 去掉旧格式兼容（`a43ecf5`）后的 run `50623842158` 全绿，发布 `market-6-1`（6 个资产）；`market-artifacts.json` 的 format 仍为 `offline-market/1`，旧 `github-offline-market/1` 被拒绝。当前 latest `market-index.json` 9,376 字节，sha256 `8a682a64...`，官方 parser 通过。
+- 去掉旧格式兼容（`a43ecf5`）后的 run `50623842158` 全绿，发布 `market-6-1`（6 个资产）；`market-artifacts.json` 的 format 仍为 `offline-market/1`，旧 `github-offline-market/1` 被拒绝。该版 latest `market-index.json` 9,376 字节，sha256 `8a682a64...`，官方 parser 通过。
+- 新增 `dsh-compaction-weave@0.8.26` 到 catalog（`c4d2849`）后的 run `50729215859` 全绿，发布 `market-8-1`（6 个资产，增量为 `dsh-compaction-weave-0.8.26-any-any-6967533361.tgz` 2,248,328 字节、详情 JSON 与元数据）。`market-index.json` 10,622 字节，sha256 `a4cd2774...`，官方 parser 通过（7 个插件、3 个 icon；新增 `session` 分类，标题 Session/会话）。`market-artifacts.json` 中该目标的 `any/any` 变体 sha256 为 `69675333...`；本地 `TARGET_IDS=dsh-compaction-weave node scripts/package-targets.mjs` success（217 文件）。
 
 ### 其他已验证结论
 
