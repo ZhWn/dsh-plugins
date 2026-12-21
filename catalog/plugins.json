@@ -54,6 +54,19 @@
         "keywords": ["dsh", "dsh-plugin", "edit", "ast"],
         "homepage": "https://github.com/hyperion2144/dsh-hashline-edittool"
       }
+    },
+    {
+      "id": "dsh-compaction-weave",
+      "source": { "type": "npm", "name": "dsh-compaction-weave", "version": "0.8.26" },
+      "catalog": {
+        "title": { "en": "Compaction Weave", "zh": "上下文压缩 Weave" },
+        "description": { "en": "Cache-friendly context compaction for DeepSeek Harness, with requirement retention, task continuity, history retrieval, and retries.", "zh": "面向 DeepSeek Harness 的上下文压缩插件：缓存友好的增量摘要、要求与进度保留、历史回查和失败重试。" },
+        "category": "session",
+        "categoryTitle": { "en": "Session", "zh": "会话" },
+        "author": "NightFrost42",
+        "keywords": ["dsh", "dsh-plugin", "compaction", "context", "context-compression"],
+        "homepage": "https://github.com/NightFrost42/dsh-compaction-weave"
+      }
     }
   ]
 }
