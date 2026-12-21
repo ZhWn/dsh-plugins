@@ -67,6 +67,19 @@
         "keywords": ["dsh", "dsh-plugin", "compaction", "context", "context-compression"],
         "homepage": "https://github.com/NightFrost42/dsh-compaction-weave"
       }
+    },
+    {
+      "id": "dsh-rewind-plugin",
+      "source": { "type": "npm", "name": "dsh-rewind-plugin", "version": "0.29.0" },
+      "catalog": {
+        "title": { "en": "dsh-rewind", "zh": "dsh-rewind 对话回退" },
+        "description": { "en": "In-window conversation rewind to any earlier user message, with optional workspace file restore.", "zh": "在窗口内将对话回退到任意更早的用户消息，并可一并还原工作区文件。" },
+        "category": "session",
+        "categoryTitle": { "en": "Session", "zh": "会话" },
+        "author": "SiriLee",
+        "keywords": ["dsh", "dsh-plugin", "rewind", "session", "ui"],
+        "homepage": "https://github.com/SiriLee/dsh-rewind"
+      }
     }
   ]
 }
