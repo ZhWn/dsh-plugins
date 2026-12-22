@@ -40,7 +40,8 @@
 | `scripts/build-market.mjs` | 编译 fork 的 Host/UI，产出 `dist/market/` 和 `dist/dsh-offline-market-<version>.tgz` |
 | `scripts/package-targets.mjs` | 按 `BUILD_PLATFORMS` 在一个 runner 上交叉构建各平台的目标插件包，产出 `dist/targets/fragment.json`；单个目标失败只记 warning，全部选中目标都失败才非零退出 |
 | `scripts/assemble-release.mjs` | 合并平台 fragment 与上一个已发布索引，产出 `dist/release/` |
-| `scripts/check-release-needed.mjs` | 每日 `schedule` 的 change gate：catalog 与最新已发布索引一致时跳过整个构建矩阵 |
+| `scripts/check-release-needed.mjs` | 每日 `schedule` 的 change gate：catalog 与最新已发布索引一致时跳过整个构建矩阵；同时查询 npm 的 `latest`，发现比 catalog 固定版本更新的版本时输出 `updates` 并触发构建 |
+| `scripts/apply-catalog-updates.mjs` | 把 `updates` 中的精确版本应用到当前 checkout 的 `catalog/plugins.json` |
 | `scripts/stage-market-release.mjs` | 把市场本体 tgz 与 `market-fragment.json` 直接上传到草稿 Release |
 | `scripts/stage-targets-release.mjs` | 把本次构建的 tgz、详情与 `targets-fragment-*.json` 直接上传到草稿 Release |
 | `scripts/finalize-draft-release.mjs` | 按 `SHA256SUMS` 删除草稿里的多余候选、上传元数据并用 API digest 校验 |
@@ -56,6 +57,8 @@
 每次发布是增量的：没有变化的目标继续引用旧 Release 里的资产（`market-artifacts.json` 的每个 variant 和 detail 自带 `release` 字段），不会出现在新 Release 的资产清单中。`release` job 只读几 KB 的 fragment 元数据并用 API 的 `digest` 验证，不下载构建产物；草稿里不属于本次 `SHA256SUMS` 的候选会被删掉。未被当前索引引用、超出保留窗口的旧 Release 会被清理，默认保留最近 5 个未引用 Release 和 30 天宽限期。
 
 单个目标失败不影响其它目标：失败目标不更新版本（有旧版本则保留），成功目标照常发布，并输出 `::warning` annotation 与 job summary。完整约定（触发条件、每个 job 的输入输出、资产字段）见 [docs/RELEASE.md](docs/RELEASE.md)。
+
+定时 `preflight` 还会查询 npm registry 的 `latest`：发现比 `catalog/plugins.json` 固定版本更新的版本时，把这些升级写进 `updates`，后续 job 在各自 checkout 上应用它并按新的精确版本构建。发布成功且 `shouldPublish=true` 后，`release` job 把提升后的 `catalog/plugins.json` 提交回 `main`（`GITHUB_TOKEN` 的 push 不会再触发 workflow）；失败则不提交，下次定时重试。旧版本仍保留在索引的 `versions[]` 与 `market-artifacts.json` 中，作为回退与兼容版本。
 
 ## 开发与本地检查
 

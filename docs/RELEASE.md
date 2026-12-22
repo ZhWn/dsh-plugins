@@ -12,7 +12,7 @@
 
 ## Job
 
-1. `preflight`（ubuntu-latest）— 仅 `schedule` 事件：把 `catalog/plugins.json`、`package.json` 的版本与元数据和最新已发布 `market-index.json` 比较，写出 `needed`。一致则跳过整个构建矩阵；`push` / `workflow_dispatch` 始终 `needed=true`；没有已发布索引、fetch 失败或非 npm source 等无法确认的情况也 `needed=true`（保守地照常构建）。
+1. `preflight`（ubuntu-latest）— 仅 `schedule` 事件：把 `catalog/plugins.json`、`package.json` 的版本与元数据和最新已发布 `market-index.json` 比较；同时把每个 npm 目标的 npm `latest` 与 catalog 固定版本比较，有更新时把 `updates` 输出并令 `needed=true`。一致则跳过整个构建矩阵；`push` / `workflow_dispatch` 始终 `needed=true`；没有已发布索引、fetch 失败或非 npm source 等无法确认的情况也 `needed=true`（保守地照常构建）。
 2. `prepare`（ubuntu-latest，`needs: preflight`，`if: needs.preflight.outputs.needed == 'true'`）— `node scripts/fetch-previous-release.mjs` 取上一版索引/附属文件/报告，`node scripts/lib/build-plan.mjs` 逐个目标判断是否需要重建，outputs 提供 `tag` 与 `build`（逗号分隔的目标 id）；随后用 `market-<run_number>-<run_attempt>` 创建空草稿 Release。
 3. `market`（ubuntu-latest，`needs: prepare`）— `npm ci`、`npm test`、`npm run package:market`；`node scripts/stage-market-release.mjs` 把 `dsh-offline-market-<version>-sha-<sha10>.tgz` 和 `market-fragment.json` 直接上传到草稿 Release。
 4. `targets`（ubuntu-latest，`needs: prepare`）— pnpm 12.24.0、Node 24；`node scripts/package-targets.mjs` 在**一个 runner 上构建所有平台**（`BUILD_PLATFORMS=linux/x64/glibc,win32/x64`，见下文「跨平台构建」），判定每个目标是平台无关还是平台相关；`node scripts/stage-targets-release.mjs` 把成功变体 tgz、详情 JSON 和 `targets-fragment-<os>-<cpu>.json` 直接上传到草稿 Release。
@@ -22,6 +22,10 @@
 整个 workflow 没有 `actions/upload-artifact` 或 `actions/download-artifact` 步骤。构建产物由构建 job 直接上传到同一个草稿 Release，后续 job 只读 Release API 返回的 `digest` 元数据（以及上条所述的小 fragment JSON），**不需要把构建产物下载回来**。被 `release` job 丢弃的草稿候选资产在 `finalize` 中通过 API 删除，因此最终公开 Release 只包含本次变化的资产。
 
 `preflight` 的 change gate 只在 `schedule` 事件生效：它通过 GitHub API 读取最新 Release 的 `market-index.json` 与 `market-report.json`，逐个比较 `catalog/plugins.json` 的 npm 固定版本、标题/描述/元数据和 `package.json` 的版本，并确认上一次报告没有 `failed` / `partialFailures` 目标；全部一致才输出 `needed=false`，`prepare` 及后续 job 全部跳过（`prepare` 的 `if` 控制）。`push` / `workflow_dispatch` 永远 `needed=true`；索引或报告取不到、JSON 不合法、git source 无法仅凭 catalog 比较时也输出 `needed=true`，所以 gate 只会少跑确定无变化的每日空跑，不会漏掉发布或重试。
+
+定时检查还覆盖 npm 的上游更新：对每个 `source.type === 'npm'` 的目标请求 `https://registry.npmjs.org/<name>/latest`（`NPM_REGISTRY_URL` 可改基址），仅当 `semver.gt(latest, catalog.version)` 时为该目标生成 `{ id, name, from, to }` 写入 `updates`，并令 `needed=true`。catalog 仍保存**精确固定版本**：`latest` 只是候选，检测到后通过 `CATALOG_UPDATES` 在 `prepare`、`targets`、`release` 的 checkout 上运行 `scripts/apply-catalog-updates.mjs` 把 `catalog/plugins.json` 的版本推进到该精确版本，之后走原有构建与不可变校验。发布成功且 `shouldPublish=true` 后，`release` 的最后一步把更新后的 `catalog/plugins.json` 提交回 `main`（`GITHUB_TOKEN` push 不触发新的 workflow）；失败或未发布则不提交，下次 `schedule` 重试。npm 请求失败走原有的 cannot verify 路径（`needed=true`）。
+
+**多版本保留**：`assemble-release.mjs` 在升级时把新版本放在 `plugin.versions` 最前并保留 `priorPlugin.versions` 的全部旧版本，同时保留它们在 `market-artifacts.json` 的 artifact 记录（`cleanup-releases.mjs` 因仍被引用而保护其 Release）。Host 按 SemVer 排序取第一个兼容的稳定版为默认版本，旧版本仍可安装；自动升级沿用这套行为，不覆盖旧版本。
 
 ## 增量发布
 
@@ -193,3 +197,5 @@ node scripts/cleanup-releases.mjs --dry-run
 - `GITHUB_EVENT_NAME` — `check-release-needed.mjs` 用来判断是否只对 `schedule` 做 change gate；`push` / `workflow_dispatch` 始终完整构建。
 - `CHANGE_GATE_INDEX_FILE` — `check-release-needed.mjs` 的本地索引文件（测试 / 本地复现）；默认通过 GitHub API 读最新 Release 的 `market-index.json`。
 - `CHANGE_GATE_REPORT_FILE` — `check-release-needed.mjs` 的本地 `market-report.json`（测试 / 本地复现）。
+- `NPM_REGISTRY_URL` — `check-release-needed.mjs` 查询 npm `latest` 的 registry 基址（默认 `https://registry.npmjs.org`）。
+- `CHECK_RELEASE_NPM_LATEST_FILE` — 本地 `{ "<name>": "<version>" }` 映射，取代 npm 请求用于测试 / 本地复现。

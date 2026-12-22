@@ -378,3 +378,40 @@ test('an archive published before libc was recorded is still the glibc variant',
     await rm(root, { recursive: true, force: true })
   }
 })
+
+test('successive version upgrades keep every older version and its artifact record', async () => {
+  const { root, targets } = await fixture()
+  try {
+    await runAssemble(root, 'market-1-1')
+    await makePrevious(root)
+
+    await putFragment(root, targets[0], '0.92.1', 'context-2')
+    await runAssemble(root, 'market-2-1')
+    await makePrevious(root)
+
+    await putFragment(root, targets[0], '0.92.2', 'context-3')
+    const third = await runAssemble(root, 'market-3-1')
+    assert.equal(third.shouldPublish, true)
+
+    const index = JSON.parse(await readFile(join(root, 'dist', 'release', 'market-index.json'), 'utf8'))
+    assert.deepEqual(
+      index.plugins.find(plugin => plugin.name === 'dsh-context').versions.map(item => item.version),
+      ['0.92.2', '0.92.1', '0.92.0'],
+    )
+    const side = JSON.parse(await readFile(join(root, 'dist', 'release', 'market-artifacts.json'), 'utf8'))
+    const versions = side.artifacts.filter(item => item.name === 'dsh-context').map(item => item.version)
+    assert.deepEqual(versions, ['0.92.2', '0.92.1', '0.92.0'])
+    assert.equal(new Set(side.artifacts.filter(item => item.name === 'dsh-context').map(item => item.variants[0].release)).size, 3)
+
+    await makePrevious(root)
+    const noop = await runAssemble(root, 'market-4-1')
+    assert.equal(noop.shouldPublish, false)
+    const afterNoop = JSON.parse(await readFile(join(root, 'dist', 'release', 'market-artifacts.json'), 'utf8'))
+    assert.deepEqual(
+      afterNoop.artifacts.filter(item => item.name === 'dsh-context').map(item => item.version),
+      ['0.92.2', '0.92.1', '0.92.0'],
+    )
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})

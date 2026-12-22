@@ -9,7 +9,7 @@ import test from 'node:test'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SCRIPT = join(ROOT, 'scripts', 'check-release-needed.mjs')
 
-function runGate(root, indexPath, event = 'schedule', reportPath = join(root, 'latest-market-report.json')) {
+function runGate(root, indexPath, event = 'schedule', reportPath = join(root, 'latest-market-report.json'), outputPath = '') {
   const result = spawnSync(process.execPath, [SCRIPT], {
     cwd: ROOT,
     encoding: 'utf8',
@@ -20,7 +20,8 @@ function runGate(root, indexPath, event = 'schedule', reportPath = join(root, 'l
       GITHUB_EVENT_NAME: event,
       CHANGE_GATE_INDEX_FILE: indexPath,
       CHANGE_GATE_REPORT_FILE: reportPath,
-      GITHUB_OUTPUT: '',
+      CHECK_RELEASE_NPM_LATEST_FILE: join(root, 'latest-npm-latest.json'),
+      GITHUB_OUTPUT: outputPath,
       GITHUB_STEP_SUMMARY: '',
     },
   })
@@ -58,6 +59,9 @@ async function fixture() {
   await writeFile(join(root, 'latest-market-report.json'), JSON.stringify({
     targets: [{ id: 'dsh-context', status: 'success' }],
   }))
+  await writeFile(join(root, 'latest-npm-latest.json'), JSON.stringify({
+    'dsh-context': '0.92.0',
+  }))
   return { root, indexPath }
 }
 
@@ -90,6 +94,49 @@ test('check-release-needed retries when the previous report left a partial or fa
     assert.equal(runGate(root, indexPath).needed, true)
     await writeFile(reportPath, JSON.stringify({ targets: [{ id: 'dsh-context', status: 'failed' }] }))
     assert.equal(runGate(root, indexPath).needed, true)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('check-release-needed schedules a build when npm has a newer version of a catalog target', async () => {
+  const { root, indexPath } = await fixture()
+  try {
+    await writeFile(join(root, 'latest-npm-latest.json'), JSON.stringify({ 'dsh-context': '0.92.1' }))
+    const result = runGate(root, indexPath)
+    assert.equal(result.needed, true)
+    assert.deepEqual(result.updates, [{
+      id: 'dsh-context', name: 'dsh-context', from: '0.92.0', to: '0.92.1',
+    }])
+    assert.match(result.reason, /dsh-context: npm latest 0\.92\.1 > catalog 0\.92\.0/u)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('check-release-needed ignores an npm latest that is not newer than the catalog', async () => {
+  const { root, indexPath } = await fixture()
+  try {
+    await writeFile(join(root, 'latest-npm-latest.json'), JSON.stringify({ 'dsh-context': '0.91.0' }))
+    const result = runGate(root, indexPath)
+    assert.equal(result.needed, false)
+    assert.deepEqual(result.updates, [])
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('check-release-needed writes the npm update list to GITHUB_OUTPUT', async () => {
+  const { root, indexPath } = await fixture()
+  try {
+    await writeFile(join(root, 'latest-npm-latest.json'), JSON.stringify({ 'dsh-context': '0.92.1' }))
+    const outputPath = join(root, 'github-output.txt')
+    const result = runGate(root, indexPath, 'schedule', join(root, 'latest-market-report.json'), outputPath)
+    assert.equal(result.needed, true)
+    const output = await readFile(outputPath, 'utf8')
+    assert.match(output, /^needed=true$/mu)
+    assert.match(output, /^updates=\[.+\]$/mu)
+    assert.match(output, /"to":"0\.92\.1"/u)
   } finally {
     await rm(root, { recursive: true, force: true })
   }

@@ -29,6 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       needed: ${{ steps.check.outputs.needed }}
+      updates: ${{ steps.check.outputs.updates }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -53,11 +54,17 @@ jobs:
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
       build: ${{ steps.plan.outputs.ids }}
+      updates: ${{ needs.preflight.outputs.updates }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: Apply scheduled npm version updates
+        if: needs.preflight.outputs.updates != ''
+        env:
+          CATALOG_UPDATES: ${{ needs.preflight.outputs.updates }}
+        run: node scripts/apply-catalog-updates.mjs
       # A target is rebuilt only when its source version or catalog entry
       # changed. A dependency publishing a new patch release must not rebuild a
       # package whose published archive is already the one its version means.
@@ -133,6 +140,11 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: Apply scheduled npm version updates
+        if: needs.prepare.outputs.updates != ''
+        env:
+          CATALOG_UPDATES: ${{ needs.prepare.outputs.updates }}
+        run: node scripts/apply-catalog-updates.mjs
       - run: npm ci
       - name: Package targets (continue after individual failures)
         id: package
@@ -160,6 +172,11 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: Apply scheduled npm version updates
+        if: needs.prepare.outputs.updates != ''
+        env:
+          CATALOG_UPDATES: ${{ needs.prepare.outputs.updates }}
+        run: node scripts/apply-catalog-updates.mjs
       - name: Download only the small fragment metadata
         env:
           TAG: ${{ needs.prepare.outputs.tag }}
@@ -201,6 +218,15 @@ jobs:
           CLEANUP_KEEP_RECENT: '5'
           CLEANUP_MIN_AGE_DAYS: '30'
         run: node scripts/cleanup-releases.mjs
+      - name: Commit scheduled catalog version updates
+        if: steps.plan.outputs.should-publish == 'true' && needs.prepare.outputs.updates != ''
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog/plugins.json
+          git commit -m 'chore: sync catalog with npm latest'
+          git pull --rebase origin main
+          git push origin HEAD:main
 
   abort:
     needs: [prepare, market, targets, release]
