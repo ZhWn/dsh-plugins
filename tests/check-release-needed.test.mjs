@@ -141,3 +141,15 @@ test('check-release-needed writes the npm update list to GITHUB_OUTPUT', async (
     await rm(root, { recursive: true, force: true })
   }
 })
+
+test('check-release-needed scans npm updates on a manual workflow_dispatch too', async () => {
+  const { root, indexPath } = await fixture()
+  try {
+    await writeFile(join(root, 'latest-npm-latest.json'), JSON.stringify({ 'dsh-context': '0.92.1' }))
+    const result = runGate(root, indexPath, 'workflow_dispatch')
+    assert.equal(result.needed, true)
+    assert.equal(result.updates[0].to, '0.92.1')
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})

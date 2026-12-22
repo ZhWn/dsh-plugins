@@ -158,6 +158,13 @@ let updates = []
 
 if (EVENT !== 'schedule') {
   reason = `event ${EVENT} is not a scheduled run`
+  if (EVENT === 'workflow_dispatch') {
+    try {
+      updates = await npmUpdates(catalog)
+    } catch (error) {
+      reason += `; npm update check failed (${error instanceof Error ? error.message : String(error)})`
+    }
+  }
 } else {
   try {
     const diffs = differences(JSON.parse(await latestAsset('market-index.json')))
