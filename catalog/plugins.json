@@ -80,6 +80,20 @@
         "keywords": ["dsh", "dsh-plugin", "rewind", "session", "ui"],
         "homepage": "https://github.com/SiriLee/dsh-rewind"
       }
+    },
+    {
+      "id": "dsh-live-compact",
+      "source": { "type": "npm", "name": "dsh-live-compact", "version": "1.2.0" },
+      "catalog": {
+        "title": { "en": "Live Compact", "zh": "边做边压 Live Compact" },
+        "description": { "en": "In-place newest-turn compaction for DeepSeek Harness. Compress while the task runs and keep the prefix.", "zh": "面向 DeepSeek Harness 的就地最新轮次压缩：边做边压并保留前缀缓存。" },
+        "category": "session",
+        "categoryTitle": { "en": "Session", "zh": "会话" },
+        "author": "MerkyorLynn",
+        "keywords": ["dsh", "dsh-plugin", "compaction", "deepseek-harness"],
+        "homepage": "https://github.com/Tranquillitatis-Lab/dsh-live-compact",
+        "platformSpecific": true
+      }
     }
   ]
 }
