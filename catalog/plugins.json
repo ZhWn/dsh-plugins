@@ -91,7 +91,7 @@
         "categoryTitle": { "en": "Session", "zh": "会话" },
         "author": "MerkyorLynn",
         "keywords": ["dsh", "dsh-plugin", "compaction", "deepseek-harness"],
-        "homepage": "https://github.com/Tranquillitatis-Lab/dsh-live-compact",
+        "homepage": "https://github.com/Tranquillitatis-Lab/dsh-live-compact"
       }
     }
   ]
