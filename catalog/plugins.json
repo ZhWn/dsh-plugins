@@ -2,95 +2,214 @@
   "plugins": [
     {
       "id": "dsh-context",
-      "source": { "type": "npm", "name": "dsh-context", "version": "0.92.0" },
+      "source": {
+        "type": "npm",
+        "name": "dsh-context",
+        "version": "0.99.0"
+      },
       "catalog": {
-        "title": { "en": "dsh-context", "zh": "dsh-context 上下文管理" },
-        "description": { "en": "Context management and automatic compaction for DeepSeek Harness.", "zh": "DeepSeek Harness 的上下文管理与自动压缩插件。" },
+        "title": {
+          "en": "dsh-context",
+          "zh": "dsh-context 上下文管理"
+        },
+        "description": {
+          "en": "Context management and automatic compaction for DeepSeek Harness.",
+          "zh": "DeepSeek Harness 的上下文管理与自动压缩插件。"
+        },
         "category": "tools",
-        "keywords": ["dsh", "dsh-plugin", "context"],
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "context"
+        ],
         "homepage": "https://github.com/bowenliang123/dsh-context"
       }
     },
     {
       "id": "dsh-better-edit",
-      "source": { "type": "npm", "name": "dsh-better-edit", "version": "1.6.0" },
+      "source": {
+        "type": "npm",
+        "name": "dsh-better-edit",
+        "version": "1.8.0"
+      },
       "catalog": {
-        "title": { "en": "dsh-better-edit" },
-        "description": { "en": "Hashline-anchored, safer edit tool for DeepSeek Harness." },
+        "title": {
+          "en": "dsh-better-edit"
+        },
+        "description": {
+          "en": "Hashline-anchored, safer edit tool for DeepSeek Harness."
+        },
         "category": "tools",
-        "keywords": ["dsh", "dsh-plugin", "edit"],
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "edit"
+        ],
         "homepage": "https://github.com/Rianico/dsh-better-edit"
       }
     },
     {
       "id": "dsh-prompt-rewriter",
-      "source": { "type": "npm", "name": "dsh-prompt-rewriter", "version": "1.11.0" },
+      "source": {
+        "type": "npm",
+        "name": "dsh-prompt-rewriter",
+        "version": "1.14.0"
+      },
       "catalog": {
-        "title": { "en": "Prompt Rewriter" },
-        "description": { "en": "Rewrite a prompt beside the composer without sending it." },
+        "title": {
+          "en": "Prompt Rewriter"
+        },
+        "description": {
+          "en": "Rewrite a prompt beside the composer without sending it."
+        },
         "category": "tools",
-        "keywords": ["dsh", "dsh-plugin", "prompt"],
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "prompt"
+        ],
         "homepage": "https://github.com/huaguoxingkong/dsh-prompt-rewriter"
       }
     },
     {
       "id": "dsh-plugin-message-edit",
-      "source": { "type": "npm", "name": "dsh-plugin-message-edit", "version": "1.7.0" },
+      "source": {
+        "type": "npm",
+        "name": "dsh-plugin-message-edit",
+        "version": "1.8.1"
+      },
       "catalog": {
-        "title": { "en": "Message Edit" },
-        "description": { "en": "Edit a past prompt to rewind, branch and compare conversation versions." },
+        "title": {
+          "en": "Message Edit"
+        },
+        "description": {
+          "en": "Edit a past prompt to rewind, branch and compare conversation versions."
+        },
         "category": "tools",
-        "keywords": ["dsh", "dsh-plugin", "conversation"],
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "conversation"
+        ],
         "homepage": "https://github.com/SpookySandwich/dsh-plugin-message-edit"
       }
     },
     {
       "id": "dsh-hashline-edittool",
-      "source": { "type": "npm", "name": "dsh-hashline-edittool", "version": "0.11.7" },
+      "source": {
+        "type": "npm",
+        "name": "dsh-hashline-edittool",
+        "version": "0.11.7"
+      },
       "catalog": {
-        "title": { "en": "Hashline Edit Tool" },
-        "description": { "en": "Hash-anchored editing and diagnostics with matching web cards." },
+        "title": {
+          "en": "Hashline Edit Tool"
+        },
+        "description": {
+          "en": "Hash-anchored editing and diagnostics with matching web cards."
+        },
         "category": "tools",
-        "keywords": ["dsh", "dsh-plugin", "edit", "ast"],
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "edit",
+          "ast"
+        ],
         "homepage": "https://github.com/hyperion2144/dsh-hashline-edittool"
       }
     },
     {
       "id": "dsh-compaction-weave",
-      "source": { "type": "npm", "name": "dsh-compaction-weave", "version": "0.8.26" },
+      "source": {
+        "type": "npm",
+        "name": "dsh-compaction-weave",
+        "version": "0.8.26"
+      },
       "catalog": {
-        "title": { "en": "Compaction Weave", "zh": "上下文压缩 Weave" },
-        "description": { "en": "Cache-friendly context compaction for DeepSeek Harness, with requirement retention, task continuity, history retrieval, and retries.", "zh": "面向 DeepSeek Harness 的上下文压缩插件：缓存友好的增量摘要、要求与进度保留、历史回查和失败重试。" },
+        "title": {
+          "en": "Compaction Weave",
+          "zh": "上下文压缩 Weave"
+        },
+        "description": {
+          "en": "Cache-friendly context compaction for DeepSeek Harness, with requirement retention, task continuity, history retrieval, and retries.",
+          "zh": "面向 DeepSeek Harness 的上下文压缩插件：缓存友好的增量摘要、要求与进度保留、历史回查和失败重试。"
+        },
         "category": "session",
-        "categoryTitle": { "en": "Session", "zh": "会话" },
+        "categoryTitle": {
+          "en": "Session",
+          "zh": "会话"
+        },
         "author": "NightFrost42",
-        "keywords": ["dsh", "dsh-plugin", "compaction", "context", "context-compression"],
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "compaction",
+          "context",
+          "context-compression"
+        ],
         "homepage": "https://github.com/NightFrost42/dsh-compaction-weave"
       }
     },
     {
       "id": "dsh-rewind-plugin",
-      "source": { "type": "npm", "name": "dsh-rewind-plugin", "version": "0.29.0" },
+      "source": {
+        "type": "npm",
+        "name": "dsh-rewind-plugin",
+        "version": "0.29.0"
+      },
       "catalog": {
-        "title": { "en": "dsh-rewind", "zh": "dsh-rewind 对话回退" },
-        "description": { "en": "In-window conversation rewind to any earlier user message, with optional workspace file restore.", "zh": "在窗口内将对话回退到任意更早的用户消息，并可一并还原工作区文件。" },
+        "title": {
+          "en": "dsh-rewind",
+          "zh": "dsh-rewind 对话回退"
+        },
+        "description": {
+          "en": "In-window conversation rewind to any earlier user message, with optional workspace file restore.",
+          "zh": "在窗口内将对话回退到任意更早的用户消息，并可一并还原工作区文件。"
+        },
         "category": "session",
-        "categoryTitle": { "en": "Session", "zh": "会话" },
+        "categoryTitle": {
+          "en": "Session",
+          "zh": "会话"
+        },
         "author": "SiriLee",
-        "keywords": ["dsh", "dsh-plugin", "rewind", "session", "ui"],
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "rewind",
+          "session",
+          "ui"
+        ],
         "homepage": "https://github.com/SiriLee/dsh-rewind"
       }
     },
     {
       "id": "dsh-live-compact",
-      "source": { "type": "npm", "name": "dsh-live-compact", "version": "1.2.0" },
+      "source": {
+        "type": "npm",
+        "name": "dsh-live-compact",
+        "version": "1.2.1"
+      },
       "catalog": {
-        "title": { "en": "Live Compact", "zh": "边做边压 Live Compact" },
-        "description": { "en": "In-place newest-turn compaction for DeepSeek Harness. Compress while the task runs and keep the prefix.", "zh": "面向 DeepSeek Harness 的就地最新轮次压缩：边做边压并保留前缀缓存。" },
+        "title": {
+          "en": "Live Compact",
+          "zh": "边做边压 Live Compact"
+        },
+        "description": {
+          "en": "In-place newest-turn compaction for DeepSeek Harness. Compress while the task runs and keep the prefix.",
+          "zh": "面向 DeepSeek Harness 的就地最新轮次压缩：边做边压并保留前缀缓存。"
+        },
         "category": "session",
-        "categoryTitle": { "en": "Session", "zh": "会话" },
+        "categoryTitle": {
+          "en": "Session",
+          "zh": "会话"
+        },
         "author": "MerkyorLynn",
-        "keywords": ["dsh", "dsh-plugin", "compaction", "deepseek-harness"],
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "compaction",
+          "deepseek-harness"
+        ],
         "homepage": "https://github.com/Tranquillitatis-Lab/dsh-live-compact"
       }
     }
