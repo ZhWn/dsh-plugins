@@ -92,7 +92,6 @@
         "author": "MerkyorLynn",
         "keywords": ["dsh", "dsh-plugin", "compaction", "deepseek-harness"],
         "homepage": "https://github.com/Tranquillitatis-Lab/dsh-live-compact",
-        "platformSpecific": true
       }
     }
   ]
