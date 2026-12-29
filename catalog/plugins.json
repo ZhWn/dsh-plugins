@@ -5,7 +5,7 @@
       "source": {
         "type": "npm",
         "name": "dsh-context",
-        "version": "0.101.1"
+        "version": "0.101.2"
       },
       "catalog": {
         "title": {
@@ -155,7 +155,7 @@
       "source": {
         "type": "npm",
         "name": "dsh-rewind-plugin",
-        "version": "0.30.0"
+        "version": "0.30.1"
       },
       "catalog": {
         "title": {
@@ -187,7 +187,7 @@
       "source": {
         "type": "npm",
         "name": "dsh-live-compact",
-        "version": "1.3.4"
+        "version": "1.3.5"
       },
       "catalog": {
         "title": {
